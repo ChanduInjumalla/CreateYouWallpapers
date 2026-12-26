@@ -21,7 +21,7 @@ const SLIDES = [
   {
     image: '/images/hero/hero-geometric-living.jpg',
     alt: 'Dining and living space with textured wall panels',
-    title: "Introducing India's first lifetime warranty on wall styling*",
+    title: "India's first lifetime warranty on wall styling*",
     ctaText: 'Book Free Consultation',
     consult: true,
   },
