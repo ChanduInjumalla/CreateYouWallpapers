@@ -1,0 +1,47 @@
+/* Newest Instagram videos, opened out like a peacock's tail. Every card turns
+   around one point below the fan; --place counts the cards from the middle. */
+.reels__panel { --card-w: clamp(10.5rem, 17.5vw, 15.5rem); --step: 13deg; --pivot: 185%; display: grid; justify-items: center; text-align: center; }
+.reels { overflow: hidden; }
+.reels__head { margin-bottom: 0; }
+.reels__head p { margin-inline: auto; text-wrap: balance; }
+
+.reels__stage { position: relative; width: 100%; height: calc(var(--card-w) * 16 / 9 + clamp(3.5rem, 10.5vw, 9.5rem)); margin-top: clamp(5rem, 8vw, 7.5rem); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.reels__card { position: absolute; top: 0; left: calc(50% - var(--card-w) / 2); z-index: calc(10 - var(--far)); width: var(--card-w); aspect-ratio: 9 / 16; padding: 5px; border-radius: 1.25rem; background: #fff; box-shadow: 0 14px 34px -14px rgba(3, 20, 16, 0.75); transform: scale(calc(1 - var(--far) * 0.03)); transform-origin: 50% var(--pivot); transition: transform 850ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.reels__stage.is-open .reels__card { transform: rotate(calc(var(--place) * var(--step))) scale(calc(1 - var(--far) * 0.03)); }
+.reels__card img { width: 100%; height: 100%; object-fit: cover; border-radius: 1rem; background: var(--color-line); }
+.reels__card::after { content: ''; position: absolute; inset: 5px; border-radius: 1rem; background: rgba(8, 38, 31, calc(var(--far) * 0.14)); transition: background-color 400ms ease; }
+.reels__card:hover::after { background: transparent; }
+.reels__card:focus-visible { outline: 3px solid var(--color-apricot); outline-offset: 3px; }
+/* The eye of a peacock feather, standing up behind each card */
+.reels__feather { position: absolute; bottom: calc(100% - 1.75rem); left: 50%; z-index: -1; width: 38%; aspect-ratio: 5 / 7; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; background: radial-gradient(ellipse 24% 21% at 50% 46%, #0B2F4A 96%, transparent 100%), radial-gradient(ellipse 40% 36% at 50% 46%, #1E8F8A 97%, transparent 100%), radial-gradient(ellipse 62% 56% at 50% 47%, var(--color-apricot) 97%, transparent 100%), #2C7A63; opacity: 0; transform: translateX(-50%) translateY(45%); transition: opacity 500ms ease 250ms, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 250ms; }
+.is-open .reels__feather { opacity: 1; transform: translateX(-50%); }
+.reels__play { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; padding-left: 2px; border-radius: 50%; background: var(--color-apricot); color: var(--color-ink); opacity: 0; transform: translate(-50%, -50%) scale(0.8); transition: opacity 240ms ease, transform 240ms ease; }
+.is-active > .reels__play, .reels__card:hover > .reels__play { opacity: 1; transform: translate(-50%, -50%); }
+
+.reels__foot { display: grid; grid-template-columns: 48px minmax(0, 24rem) 48px; gap: 1rem; align-items: center; width: 100%; justify-content: center; margin-top: 1.5rem; }
+.reels__arrow { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #fff; transition: background-color 160ms ease, color 160ms ease; }
+.reels__arrow:hover { background: var(--color-apricot); color: var(--color-ink); }
+.reels__arrow--back svg { transform: rotate(180deg); }
+.reels__arrow:focus-visible, .reels__follow:focus-visible { outline-color: #fff; }
+.reels__caption { grid-column: 2; }
+.reels__caption span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #fff; font-weight: 600; line-height: 1.4; }
+.reels__caption time { display: block; margin-top: 0.125rem; font-size: var(--text-sm); }
+.reels__follow { margin-top: 1.5rem; }
+
+@media (max-width: 768px) {
+  .reels__panel { --card-w: clamp(9.25rem, 43vw, 13.5rem); --step: 11deg; --pivot: 170%; }
+  .reels__stage { height: calc(var(--card-w) * 16 / 9 + 4.25rem); }
+  .reels__foot { gap: 0.75rem; }
+}
+
+/* Video over the page */
+.reel-player { position: fixed; inset: 0; z-index: 2000; display: grid; align-content: center; justify-items: center; gap: 0.875rem; padding: 4rem 1rem 1.5rem; background: rgba(5, 26, 21, 0.92); }
+.reel-player__frame { width: min(100%, calc((100svh - 9rem) * 9 / 16)); aspect-ratio: 9 / 16; overflow: hidden; border-radius: var(--radius-card); background: #000; }
+.reel-player__frame--embed { width: min(100%, 25rem); height: min(100svh - 9rem, 46rem); aspect-ratio: auto; background: #fff; }
+.reel-player video, .reel-player iframe { width: 100%; height: 100%; border: 0; object-fit: contain; }
+.reel-player__link { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.reel-player__close { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--color-ink); }
+.reel-player :focus-visible { outline-color: #fff; }
+
+/* The next section normally follows a white one and has no space above it */
+.reels + .section--flush { padding-top: var(--section); }
