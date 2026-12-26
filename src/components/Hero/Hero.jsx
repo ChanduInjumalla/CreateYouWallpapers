@@ -1,234 +1,95 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { NextIcon, PrevIcon } from '../Icons/Icons';
 import './Hero.css';
 
-const DEFAULT_SLIDES = [
+const SLIDES = [
   {
-    id: 1,
     image: '/images/hero/hero-wallpaper-living.jpg',
-    alt: 'Luxury architectural living room with bespoke designer wallpaper mural feature wall',
+    alt: 'Living room with a gold botanical wallpaper mural on a double-height wall',
     title: 'Home to beautiful wall interiors',
-    ctaText: 'BOOK FREE CONSULTATION',
-    ctaType: 'consult',
-    ctaUrl: '/get-quote',
+    ctaText: 'Book Free Consultation',
+    consult: true,
   },
   {
-    id: 2,
     image: '/images/hero/hero-fluted-living.jpg',
-    alt: 'Modern living room with vertical fluted wall panels and UV marble slab entertainment wall',
+    alt: 'Living room with vertical fluted panels and a marble entertainment wall',
     title: 'Want to know how much your wall interiors will cost?',
-    ctaText: 'CALCULATE NOW',
-    ctaType: 'link',
+    ctaText: 'Calculate Now',
     ctaUrl: '/price-calculator',
   },
   {
-    id: 3,
     image: '/images/hero/hero-geometric-living.jpg',
-    alt: 'High-end dining and living space featuring 3D geometric wall panels and designer wallpaper',
+    alt: 'Dining and living space with textured wall panels',
     title: "Introducing India's first lifetime warranty on wall styling*",
-    ctaText: 'BOOK FREE CONSULTATION',
-    ctaType: 'consult',
-    ctaUrl: '/get-quote',
+    ctaText: 'Book Free Consultation',
+    consult: true,
   },
 ];
 
-export default function Hero({
-  slides = DEFAULT_SLIDES,
-  onOpenConsultation,
-  autoPlayInterval = 6000,
-  children,
-}) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const touchStartXRef = useRef(0);
-  const touchEndXRef = useRef(0);
-  const navigate = useNavigate();
+const INTERVAL = 6000;
 
-  const totalSlides = slides.length;
+export default function Hero({ onOpenConsultation }) {
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStart = useRef(null);
 
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  }, [totalSlides]);
+  const move = useCallback((step) => {
+    setCurrent((prev) => (prev + step + SLIDES.length) % SLIDES.length);
+  }, []);
 
-  const prevSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-  }, [totalSlides]);
-
-  const goToSlide = (idx) => {
-    setCurrentSlide(idx);
-  };
-
-  // Auto-play timer
   useEffect(() => {
-    if (isPaused || totalSlides <= 1) return;
-    const timer = setInterval(() => {
-      nextSlide();
-    }, autoPlayInterval);
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = setInterval(() => move(1), INTERVAL);
     return () => clearInterval(timer);
-  }, [nextSlide, isPaused, totalSlides, autoPlayInterval]);
+  }, [paused, move, current]);
 
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') prevSlide();
-      if (e.key === 'ArrowRight') nextSlide();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextSlide, prevSlide]);
-
-  // Touch swipe support
-  const handleTouchStart = (e) => {
-    touchStartXRef.current = e.touches[0].clientX;
+  const onTouchEnd = (e) => {
+    const distance = touchStart.current - e.changedTouches[0].clientX;
+    if (Math.abs(distance) > 50) move(distance > 0 ? 1 : -1);
   };
 
-  const handleTouchMove = (e) => {
-    touchEndXRef.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    const distance = touchStartXRef.current - touchEndXRef.current;
-    if (Math.abs(distance) > 50) {
-      if (distance > 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
-    }
-  };
-
-  const handleCtaClick = (slide, e) => {
-    if (slide.ctaType === 'consult' && onOpenConsultation) {
-      e.preventDefault();
-      onOpenConsultation();
-    } else if (slide.ctaUrl) {
-      navigate(slide.ctaUrl);
-    }
-  };
-
-  const activeSlide = slides[currentSlide];
+  const slide = SLIDES[current];
 
   return (
     <section
-      className="hero-slider"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      aria-label="Wallpaper and 3D Wall Panel Design Showcase"
+      className="hero"
+      aria-roledescription="carousel"
+      aria-label="Wallpaper and wall panel showcase"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
+      onTouchEnd={onTouchEnd}
     >
-      {/* Background Slides */}
-      <div className="hero-slider__track">
-        {slides.map((slide, idx) => {
-          const isActive = idx === currentSlide;
-          return (
-            <div
-              key={slide.id || idx}
-              className={`hero-slide ${isActive ? 'hero-slide--active' : ''}`}
-              aria-hidden={!isActive}
-            >
-              <img
-                src={slide.image}
-                alt={slide.alt || slide.title}
-                className="hero-slide__image"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-              />
-              <div className="hero-slide__overlay" />
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Slide Content Area (100% Minimalist: Just Title & Curvy Pill Button) */}
-      <div className="hero-slider__content">
-        <div className="hero-slider__text-box">
-          <h1 key={activeSlide.id} className="hero-slider__title">
-            {activeSlide.title}
-          </h1>
-
-          <div className="hero-slider__cta-wrapper">
-            {activeSlide.ctaType === 'consult' && onOpenConsultation ? (
-              <button
-                type="button"
-                className="hero-slider__pill-btn"
-                onClick={(e) => handleCtaClick(activeSlide, e)}
-              >
-                {activeSlide.ctaText}
-              </button>
-            ) : (
-              <Link
-                to={activeSlide.ctaUrl || '/wallpapers'}
-                className="hero-slider__pill-btn"
-                onClick={(e) => handleCtaClick(activeSlide, e)}
-              >
-                {activeSlide.ctaText}
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {/* Optional Children */}
-        {children}
-      </div>
-
-      {/* Left Circular Navigation Arrow */}
-      <button
-        type="button"
-        className="hero-slider__nav-btn hero-slider__nav-btn--prev"
-        onClick={prevSlide}
-        aria-label="Previous slide"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      </button>
-
-      {/* Right Circular Navigation Arrow */}
-      <button
-        type="button"
-        className="hero-slider__nav-btn hero-slider__nav-btn--next"
-        onClick={nextSlide}
-        aria-label="Next slide"
-      >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <polyline points="9 18 15 12 9 6" />
-        </svg>
-      </button>
-
-      {/* Bottom Indicators (Active Pill + Inactive Dots matching reference) */}
-      <div className="hero-slider__indicators" role="tablist" aria-label="Slider pagination">
-        {slides.map((slide, idx) => (
-          <button
-            key={slide.id || idx}
-            type="button"
-            className={`hero-slider__dot ${idx === currentSlide ? 'hero-slider__dot--active' : ''}`}
-            onClick={() => goToSlide(idx)}
-            role="tab"
-            aria-selected={idx === currentSlide}
-            aria-label={`Go to slide ${idx + 1}`}
+      <div className="hero__images">
+        {SLIDES.map((s, i) => (
+          <img
+            key={s.image}
+            src={s.image}
+            alt={s.alt}
+            className={i === current ? 'is-active' : ''}
+            aria-hidden={i !== current}
+            fetchPriority={i === 0 ? 'high' : 'low'}
           />
         ))}
+      </div>
+
+      <div className="hero__panel">
+        <h1 className="hero__title">{slide.title}</h1>
+        <div className="hero__row">
+          {slide.consult ? (
+            <button type="button" className="btn btn--primary" onClick={onOpenConsultation}>{slide.ctaText}</button>
+          ) : (
+            <Link to={slide.ctaUrl} className="btn btn--primary">{slide.ctaText}</Link>
+          )}
+          <div className="hero__controls">
+            <button type="button" onClick={() => move(-1)} aria-label="Previous slide"><PrevIcon /></button>
+            <span aria-hidden="true">{current + 1} / {SLIDES.length}</span>
+            <button type="button" onClick={() => move(1)} aria-label="Next slide"><NextIcon /></button>
+          </div>
+        </div>
       </div>
     </section>
   );
