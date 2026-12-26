@@ -53,7 +53,7 @@ export function WallPanelsHub() {
           <div className="section-header">
             <h2>Explore Panel Categories</h2>
           </div>
-          <div className="grid grid--3">
+          <div className="grid grid--lead">
             {wallPanelCategories.map((p) => (
               <CategoryCard key={p.id} {...p} />
             ))}
