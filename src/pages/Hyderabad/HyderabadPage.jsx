@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useSEO } from '../../utils/seo';
+import CtaBand from '../../components/CtaBand/CtaBand';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import PageIntro from '../../components/PageIntro/PageIntro';
 import CategoryCard from '../../components/CategoryCard/CategoryCard';
@@ -8,7 +9,6 @@ import { galleryImages } from '../../data/galleryData';
 import { wallpaperCategories } from '../../data/wallpapers';
 import { wallPanelCategories } from '../../data/wallPanels';
 import { BUSINESS, getPhoneLink, getWhatsAppLink } from '../../data/business';
-import '../Wallpapers/Wallpapers.css';
 import { hydPages } from './hyderabadRoutes';
 
 export default function HyderabadPage() {
@@ -21,7 +21,9 @@ export default function HyderabadPage() {
     description: page ? page.meta : '',
   });
 
-  if (!page) return <main className="page-top"><div className="container section"><h1>Page Not Found</h1><Link to="/" className="btn btn--primary">Go Home</Link></div></main>;
+  if (!page) return <main className="status">
+        <div className="container"><h1>Page Not Found</h1><div className="btn-row"><Link to="/" className="btn btn--primary">Go Home</Link></div></div>
+      </main>;
 
   const hydImageMap = {
     'interior-wall-design-hyderabad': '/gallery/luxury-marble-fluted-panel-living-room.jpeg',
@@ -39,11 +41,10 @@ export default function HyderabadPage() {
   };
 
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Hyderabad' }, { label: page.h1 }]} />
 
       <PageIntro
-        eyebrow="Hyderabad"
         title={page.h1}
         desc={page.intro}
         image={hydImageMap[slug] || '/gallery/luxury-marble-fluted-panel-living-room.jpeg'}
@@ -70,43 +71,34 @@ export default function HyderabadPage() {
         ]}
       />
 
-      <section className="section section--cream"><div className="container">
-        <div className="section-header"><span className="section-eyebrow">Explore</span><h2>Browse Our Collections</h2></div>
-        <div className="grid grid--4">
-          {wallpaperCategories.slice(0, 4).map((w, i) => <CategoryCard key={w.id} {...w} index={i} />)}
-        </div>
-        <div style={{ marginTop: 'var(--space-2xl)' }}>
-          <div className="grid grid--3">
-            {wallPanelCategories.slice(0, 3).map((p, i) => <CategoryCard key={p.id} {...p} index={i} />)}
+      <section className="section section--tint">
+        <div className="container">
+          <div className="section-header"><h2>Browse Our Collections</h2></div>
+          <div className="grid grid--4">
+            {wallpaperCategories.slice(0, 4).map((w) => <CategoryCard key={w.id} {...w} />)}
+          </div>
+          <div className="grid grid--3 section-more">
+            {wallPanelCategories.slice(0, 3).map((p) => <CategoryCard key={p.id} {...p} />)}
           </div>
         </div>
-      </div></section>
+      </section>
 
-      {/* Real Installations Gallery */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="section-eyebrow">Portfolio</span>
-            <h2>Recent Installations in Hyderabad</h2>
-          </div>
+          <div className="section-header"><h2>Recent Installations in Hyderabad</h2></div>
           <div className="grid grid--3">
-            {galleryImages.slice(0, 6).map(item => (
+            {galleryImages.slice(0, 6).map((item) => (
               <GalleryCard key={item.src} src={item.src} alt={item.alt} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section section--cream"><div className="container" style={{ maxWidth: '700px', textAlign: 'center' }}>
-        <h2>Contact Us in Hyderabad</h2>
-        <p style={{ color: 'var(--color-text-light)', margin: 'var(--space-md) 0 var(--space-xl)' }}>Reach out for a free consultation on your wall project in Hyderabad.</p>
-        <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <a href={getPhoneLink()} className="btn btn--secondary">Call: {BUSINESS.phone}</a>
-          <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="btn btn--primary">WhatsApp Us</a>
-          <Link to="/get-quote" className="btn btn--dark">Get a Quote</Link>
-        </div>
-        <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-muted)', marginTop: 'var(--space-lg)' }}>{BUSINESS.address.full}</p>
-      </div></section>
+      <CtaBand title="Contact Us in Hyderabad" text="Reach out for a free consultation on your wall project in Hyderabad.">
+        <Link to="/get-quote" className="btn btn--white">Get a Quote</Link>
+        <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">WhatsApp Us</a>
+        <a href={getPhoneLink()} className="btn btn--ghost">Call: {BUSINESS.phone}</a>
+      </CtaBand>
     </main>
   );
 }
