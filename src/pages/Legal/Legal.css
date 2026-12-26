@@ -1,7 +1,7 @@
 .legal { max-width: 44rem; padding-block: clamp(0.5rem, 2.5vw, 2.5rem) var(--section); }
 .legal h1 { font-size: var(--title-xl); }
 .legal__date { margin-top: 1rem; color: var(--color-muted); }
-.legal h2 { margin: 2.5rem 0 0.75rem; font-family: var(--font-title); font-size: 1.375rem; line-height: 1.35; }
+.legal h2 { margin: 2.5rem 0 0.75rem; font-size: 1.5rem; line-height: 1.35; }
 .legal p + p { margin-top: 1rem; }
 .legal ul { margin-top: 0.75rem; padding-left: 1.25rem; list-style: disc; }
 .legal li { padding: 0.1875rem 0; }
