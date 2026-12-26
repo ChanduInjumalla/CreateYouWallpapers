@@ -27,7 +27,7 @@ export const BUSINESS = {
 
   /* Social — update with real URLs */
   social: {
-    instagram: '#',   // TODO: Add real Instagram URL
+    instagram: 'https://www.instagram.com/createyou_wallpapers/',
     facebook: '#',    // TODO: Add real Facebook URL
     youtube: '#',     // TODO: Add real YouTube URL
   },

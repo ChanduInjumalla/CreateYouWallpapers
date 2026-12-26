@@ -8,6 +8,7 @@ import CategoryCard from '../../components/CategoryCard/CategoryCard';
 import ProcessSection from '../../components/ProcessSection/ProcessSection';
 import FAQ from '../../components/FAQ/FAQ';
 import GalleryCard from '../../components/GalleryCard/GalleryCard';
+import ReelFan from '../../components/ReelFan/ReelFan';
 import CtaBand from '../../components/CtaBand/CtaBand';
 import Field, { FormSuccess } from '../../components/Field/Field';
 import { PhoneIcon, WhatsAppIcon } from '../../components/Icons/Icons';
@@ -110,6 +111,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ReelFan
+        title="Latest Videos From Our Walls"
+        description="See our newest wallpaper and panel work, straight from our Instagram."
+        account="createyou_wallpapers"
+      />
 
       <section className="section section--flush">
         <div className="container">
