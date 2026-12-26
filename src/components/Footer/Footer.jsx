@@ -45,7 +45,7 @@ export default function Footer() {
           </div>
 
           {COLUMNS.map((c) => (
-            <div key={c.title}>
+            <div key={c.title} className={c.title === 'Quick Links' ? 'footer__quick' : undefined}>
               <h2>{c.title}</h2>
               <ul>{c.links.map((l) => <li key={l.name}><Link to={l.url}>{l.name}</Link></li>)}</ul>
             </div>
