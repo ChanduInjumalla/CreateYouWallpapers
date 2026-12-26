@@ -1,9 +1,79 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useSEO } from '../../utils/seo';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import Field from '../../components/Field/Field';
+import PageIntro from '../../components/PageIntro/PageIntro';
 import { getWhatsAppLink } from '../../data/business';
 import './PriceCalculator.css';
+
+const TABS = [
+  { id: 'wallpaper', label: 'Wallpaper Cost Calculator' },
+  { id: 'panel', label: 'Wall Panel Cost Calculator' },
+  { id: 'room', label: 'Full Room Budget Estimator' },
+];
+
+const ASSURANCES = [
+  { title: 'Laser Measurement', text: 'Millimeter-accurate wall measurement at your doorstep' },
+  { title: 'Free 3D Mockup', text: 'Preview wallpaper/panels on your actual room photo' },
+  { title: '1-Day Installation', text: 'Zero dust, zero mess execution by in-house carpenters' },
+  { title: '10-Year Warranty', text: 'Anti-termite, moisture-proof and fade-resistant guarantee' },
+];
+
+function Dimensions({ width, height, setWidth, setHeight }) {
+  const onChange = (set) => (e) => set(Math.max(1, Number(e.target.value)));
+  return (
+    <fieldset className="calc__group">
+      <legend>1. Enter wall dimensions</legend>
+      <div className="form__row">
+        <Field label="Wall width (feet)">
+          <input type="number" inputMode="decimal" min="3" max="60" value={width} onChange={onChange(setWidth)} />
+        </Field>
+        <Field label="Wall height (feet)">
+          <input type="number" inputMode="decimal" min="3" max="30" value={height} onChange={onChange(setHeight)} />
+        </Field>
+      </div>
+    </fieldset>
+  );
+}
+
+function Options({ legend, name, options, value, onChange }) {
+  return (
+    <fieldset className="calc__group">
+      <legend>{legend}</legend>
+      {options.map((o) => (
+        <label key={o.id} className="calc__option">
+          <input type="radio" name={name} checked={value === o.id} onChange={() => onChange(o.id)} />
+          <span className="calc__option-name">{o.name}</span>
+          {o.side && <span className="calc__option-side">{o.side}</span>}
+          {o.desc && <span className="calc__option-desc">{o.desc}</span>}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function RateOptions({ rates, ...rest }) {
+  const options = Object.entries(rates).map(([id, r]) => ({ id, name: r.name, side: `₹${r.rate}/sq.ft`, desc: r.desc }));
+  return <Options options={options} {...rest} />;
+}
+
+function Summary({ label, price, approx, note, rows, message, cta, alt }) {
+  return (
+    <aside className="calc__summary">
+      <p>{label}</p>
+      <p className="calc__price" aria-live="polite">{price}{approx && <small>approx.</small>}</p>
+      <p>{note}</p>
+      <dl>
+        {rows.filter(Boolean).map(([term, detail]) => (
+          <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>
+        ))}
+      </dl>
+      <a href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn--white btn--full">{cta}</a>
+      <Link to="/get-quote" className="calc__alt">{alt}</Link>
+    </aside>
+  );
+}
 
 export default function PriceCalculator() {
   useSEO({
@@ -11,7 +81,9 @@ export default function PriceCalculator() {
     description: 'Calculate instant costs for wallpapers, 3D wall panels, UV marble sheets, and fluted louvers. Get transparent pricing with installation in Hyderabad.',
   });
 
-  const [activeTab, setActiveTab] = useState('wallpaper');
+  const [params, setParams] = useSearchParams();
+  const activeTab = TABS.some((t) => t.id === params.get('type')) ? params.get('type') : 'wallpaper';
+  const setActiveTab = (type) => setParams({ type }, { replace: true, preventScrollReset: true });
 
   // Wallpaper Calculator State
   const [wpWidth, setWpWidth] = useState(12);
@@ -81,423 +153,125 @@ export default function PriceCalculator() {
   const currentRoomEstimate = roomEstimates[roomType][budgetTier];
 
   return (
-    <main className="calc-page">
-      <div className="container">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', path: '/' },
-            { label: 'Price Calculator', path: '/price-calculator' },
-          ]}
-        />
+    <main>
+      <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Price Calculator' }]} />
 
-        <div className="calc-hero">
-          <span className="calc-hero__badge">Instant Cost Estimator</span>
-          <h1 className="calc-hero__title">Interior Wall Price Calculator</h1>
-          <p className="calc-hero__sub">
-            Calculate estimated material and installation costs for wallpapers, fluted louvers, and UV marble sheets across Hyderabad with transparent per-sq.ft pricing.
-          </p>
+      <PageIntro
+        title="Interior Wall Price Calculator"
+        desc="Calculate estimated material and installation costs for wallpapers, fluted louvers, and UV marble sheets across Hyderabad with transparent per-sq.ft pricing."
+      />
+
+      <section className="container calc">
+        <div className="calc__tabs" role="group" aria-label="Calculator type">
+          {TABS.map((t) => (
+            <button key={t.id} type="button" aria-pressed={activeTab === t.id} onClick={() => setActiveTab(t.id)}>{t.label}</button>
+          ))}
         </div>
 
-        {/* Tab Switcher */}
-        <div className="calc-tabs" role="tablist">
-          <button
-            role="tab"
-            aria-selected={activeTab === 'wallpaper'}
-            className={`calc-tab ${activeTab === 'wallpaper' ? 'active' : ''}`}
-            onClick={() => setActiveTab('wallpaper')}
-          >
-            <span className="calc-tab__icon">🖼️</span>
-            Wallpaper Cost Calculator
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeTab === 'panel'}
-            className={`calc-tab ${activeTab === 'panel' ? 'active' : ''}`}
-            onClick={() => setActiveTab('panel')}
-          >
-            <span className="calc-tab__icon">🪵</span>
-            Wall Panel Cost Calculator
-          </button>
-          <button
-            role="tab"
-            aria-selected={activeTab === 'room'}
-            className={`calc-tab ${activeTab === 'room' ? 'active' : ''}`}
-            onClick={() => setActiveTab('room')}
-          >
-            <span className="calc-tab__icon">🏠</span>
-            Full Room Budget Estimator
-          </button>
-        </div>
-
-        {/* ── TAB 1: WALLPAPER CALCULATOR ── */}
         {activeTab === 'wallpaper' && (
-          <div className="calc-card">
-            <div className="calc-grid">
-              <div className="calc-inputs">
-                <h3 className="calc-section-title">1. Enter Wall Dimensions</h3>
-                <div className="calc-dim-row">
-                  <div className="calc-field">
-                    <label>Wall Width (Feet)</label>
-                    <div className="calc-num-input">
-                      <input
-                        type="number"
-                        min="3"
-                        max="60"
-                        value={wpWidth}
-                        onChange={(e) => setWpWidth(Math.max(1, Number(e.target.value)))}
-                      />
-                      <span>ft</span>
-                    </div>
-                  </div>
-                  <div className="calc-field">
-                    <label>Wall Height (Feet)</label>
-                    <div className="calc-num-input">
-                      <input
-                        type="number"
-                        min="3"
-                        max="30"
-                        value={wpHeight}
-                        onChange={(e) => setWpHeight(Math.max(1, Number(e.target.value)))}
-                      />
-                      <span>ft</span>
-                    </div>
-                  </div>
-                </div>
-
-                <h3 className="calc-section-title" style={{ marginTop: '24px' }}>2. Choose Material Substrate</h3>
-                <div className="calc-options">
-                  {Object.entries(substrateRates).map(([key, data]) => (
-                    <label
-                      key={key}
-                      className={`calc-option-label ${wpSubstrate === key ? 'selected' : ''}`}
-                    >
-                      <input
-                        type="radio"
-                        name="wpSubstrate"
-                        value={key}
-                        checked={wpSubstrate === key}
-                        onChange={() => setWpSubstrate(key)}
-                      />
-                      <div className="calc-option-content">
-                        <div className="calc-option-top">
-                          <strong>{data.name}</strong>
-                          <span className="calc-option-price">₹{data.rate}/sq.ft</span>
-                        </div>
-                        <p className="calc-option-desc">{data.desc}</p>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Result Summary Box */}
-              <div className="calc-summary">
-                <div className="calc-summary__box">
-                  <span className="calc-summary__eyebrow">Estimated Investment</span>
-                  <div className="calc-summary__price">
-                    ₹{wpTotalCost.toLocaleString('en-IN')}
-                    <span className="calc-summary__approx">*approx</span>
-                  </div>
-                  <p className="calc-summary__note">
-                    Includes material + professional Hyderabad laser installation + surface primer.
-                  </p>
-
-                  <div className="calc-summary__breakdown">
-                    <div className="calc-summary__row">
-                      <span>Total Wall Area:</span>
-                      <strong>{wpArea} sq.ft</strong>
-                    </div>
-                    {wpRolls && (
-                      <div className="calc-summary__row">
-                        <span>Standard Rolls Needed:</span>
-                        <strong>{wpRolls} Rolls (57 sq.ft/roll)</strong>
-                      </div>
-                    )}
-                    <div className="calc-summary__row">
-                      <span>Selected Substrate:</span>
-                      <strong>{wpRateObj.name}</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Rate (with fitting):</span>
-                      <strong>₹{wpRateObj.rate} per sq.ft</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Installation Timeline:</span>
-                      <strong style={{ color: '#2E7D32' }}>Same-Day (2-4 Hours)</strong>
-                    </div>
-                  </div>
-
-                  <a
-                    href={getWhatsAppLink(`Hi CreateYouWallpapers, I used your Wallpaper Calculator: Wall size ${wpWidth}x${wpHeight} ft (${wpArea} sq.ft), Substrate: ${wpRateObj.name}. Estimated quote is ₹${wpTotalCost}. Please send official catalog and schedule free laser measurement.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary calc-cta-btn"
-                  >
-                    <span>Get Exact Quote on WhatsApp</span>
-                    <span>→</span>
-                  </a>
-
-                  <Link to="/get-quote" className="calc-quote-alt-link">
-                    Or book free doorstep catalog visit
-                  </Link>
-                </div>
-              </div>
+          <div className="calc__grid">
+            <div>
+              <Dimensions width={wpWidth} height={wpHeight} setWidth={setWpWidth} setHeight={setWpHeight} />
+              <RateOptions legend="2. Choose material substrate" name="wpSubstrate" rates={substrateRates} value={wpSubstrate} onChange={setWpSubstrate} />
             </div>
+            <Summary
+              label="Estimated investment"
+              price={`₹${wpTotalCost.toLocaleString('en-IN')}`}
+              approx
+              note="Includes material, professional Hyderabad laser installation and surface primer."
+              rows={[
+                ['Total wall area', `${wpArea} sq.ft`],
+                wpRolls && ['Standard rolls needed', `${wpRolls} rolls (57 sq.ft/roll)`],
+                ['Selected substrate', wpRateObj.name],
+                ['Rate (with fitting)', `₹${wpRateObj.rate} per sq.ft`],
+                ['Installation timeline', 'Same day (2 to 4 hours)'],
+              ]}
+              message={`Hi CreateYouWallpapers, I used your Wallpaper Calculator: Wall size ${wpWidth}x${wpHeight} ft (${wpArea} sq.ft), Substrate: ${wpRateObj.name}. Estimated quote is ₹${wpTotalCost}. Please send official catalog and schedule free laser measurement.`}
+              cta="Get Exact Quote on WhatsApp"
+              alt="Or book free doorstep catalog visit"
+            />
           </div>
         )}
 
-        {/* ── TAB 2: WALL PANEL CALCULATOR ── */}
         {activeTab === 'panel' && (
-          <div className="calc-card">
-            <div className="calc-grid">
-              <div className="calc-inputs">
-                <h3 className="calc-section-title">1. Enter Wall Dimensions</h3>
-                <div className="calc-dim-row">
-                  <div className="calc-field">
-                    <label>Wall Width (Feet)</label>
-                    <div className="calc-num-input">
-                      <input
-                        type="number"
-                        min="3"
-                        max="60"
-                        value={panelWidth}
-                        onChange={(e) => setPanelWidth(Math.max(1, Number(e.target.value)))}
-                      />
-                      <span>ft</span>
-                    </div>
-                  </div>
-                  <div className="calc-field">
-                    <label>Wall Height (Feet)</label>
-                    <div className="calc-num-input">
-                      <input
-                        type="number"
-                        min="3"
-                        max="30"
-                        value={panelHeight}
-                        onChange={(e) => setPanelHeight(Math.max(1, Number(e.target.value)))}
-                      />
-                      <span>ft</span>
-                    </div>
-                  </div>
-                </div>
-
-                <h3 className="calc-section-title" style={{ marginTop: '24px' }}>2. Choose Panel System</h3>
-                <div className="calc-options">
-                  {Object.entries(panelRates).map(([key, data]) => (
-                    <label
-                      key={key}
-                      className={`calc-option-label ${panelType === key ? 'selected' : ''}`}
-                    >
-                      <input
-                        type="radio"
-                        name="panelType"
-                        value={key}
-                        checked={panelType === key}
-                        onChange={() => setPanelType(key)}
-                      />
-                      <div className="calc-option-content">
-                        <div className="calc-option-top">
-                          <strong>{data.name}</strong>
-                          <span className="calc-option-price">₹{data.rate}/sq.ft</span>
-                        </div>
-                        <p className="calc-option-desc">{data.desc}</p>
-                      </div>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Result Summary Box */}
-              <div className="calc-summary">
-                <div className="calc-summary__box">
-                  <span className="calc-summary__eyebrow">Estimated Investment</span>
-                  <div className="calc-summary__price">
-                    ₹{panelTotalCost.toLocaleString('en-IN')}
-                    <span className="calc-summary__approx">*approx</span>
-                  </div>
-                  <p className="calc-summary__note">
-                    Includes panels + aluminum/corner profiles + industrial sealant + carpentry fitting.
-                  </p>
-
-                  <div className="calc-summary__breakdown">
-                    <div className="calc-summary__row">
-                      <span>Total Wall Area:</span>
-                      <strong>{panelArea} sq.ft</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Panel System:</span>
-                      <strong>{panelRateObj.name}</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Rate (Panels + Fitting):</span>
-                      <strong>₹{panelRateObj.rate} per sq.ft</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Warranty:</span>
-                      <strong style={{ color: 'var(--color-gold-dark)' }}>10-Year Anti-Termite &amp; Moisture</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Installation:</span>
-                      <strong>1-Day Master Handover</strong>
-                    </div>
-                  </div>
-
-                  <a
-                    href={getWhatsAppLink(`Hi CreateYouWallpapers, I used your Wall Panel Calculator: Wall size ${panelWidth}x${panelHeight} ft (${panelArea} sq.ft), Panel: ${panelRateObj.name}. Estimated quote is ₹${panelTotalCost}. Please send catalog and sample kit.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary calc-cta-btn"
-                  >
-                    <span>Get Exact Quote on WhatsApp</span>
-                    <span>→</span>
-                  </a>
-
-                  <Link to="/get-quote" className="calc-quote-alt-link">
-                    Or book laser measurement visit
-                  </Link>
-                </div>
-              </div>
+          <div className="calc__grid">
+            <div>
+              <Dimensions width={panelWidth} height={panelHeight} setWidth={setPanelWidth} setHeight={setPanelHeight} />
+              <RateOptions legend="2. Choose panel system" name="panelType" rates={panelRates} value={panelType} onChange={setPanelType} />
             </div>
+            <Summary
+              label="Estimated investment"
+              price={`₹${panelTotalCost.toLocaleString('en-IN')}`}
+              approx
+              note="Includes panels, aluminum/corner profiles, industrial sealant and carpentry fitting."
+              rows={[
+                ['Total wall area', `${panelArea} sq.ft`],
+                ['Panel system', panelRateObj.name],
+                ['Rate (panels + fitting)', `₹${panelRateObj.rate} per sq.ft`],
+                ['Warranty', '10-Year Anti-Termite & Moisture'],
+                ['Installation', '1-Day Master Handover'],
+              ]}
+              message={`Hi CreateYouWallpapers, I used your Wall Panel Calculator: Wall size ${panelWidth}x${panelHeight} ft (${panelArea} sq.ft), Panel: ${panelRateObj.name}. Estimated quote is ₹${panelTotalCost}. Please send catalog and sample kit.`}
+              cta="Get Exact Quote on WhatsApp"
+              alt="Or book laser measurement visit"
+            />
           </div>
         )}
 
-        {/* ── TAB 3: FULL ROOM ESTIMATOR ── */}
         {activeTab === 'room' && (
-          <div className="calc-card">
-            <div className="calc-grid">
-              <div className="calc-inputs">
-                <h3 className="calc-section-title">1. Select Target Room Feature</h3>
-                <div className="calc-pills-selector">
-                  <button
-                    className={`calc-pill ${roomType === 'living' ? 'selected' : ''}`}
-                    onClick={() => setRoomType('living')}
-                  >
-                    Living Room / TV Wall
-                  </button>
-                  <button
-                    className={`calc-pill ${roomType === 'bedroom' ? 'selected' : ''}`}
-                    onClick={() => setRoomType('bedroom')}
-                  >
-                    Master Bedroom Bedback
-                  </button>
-                  <button
-                    className={`calc-pill ${roomType === 'foyer' ? 'selected' : ''}`}
-                    onClick={() => setRoomType('foyer')}
-                  >
-                    Foyer / Staircase Wall
-                  </button>
-                </div>
-
-                <h3 className="calc-section-title" style={{ marginTop: '24px' }}>2. Choose Finish Level</h3>
-                <div className="calc-tier-selector">
-                  <button
-                    className={`calc-tier-btn ${budgetTier === 'value' ? 'selected' : ''}`}
-                    onClick={() => setBudgetTier('value')}
-                  >
-                    <span className="calc-tier-badge">Smart Budget</span>
-                    <strong>Value Finish</strong>
-                    <span className="calc-tier-desc">Durable vinyl &amp; non-woven wallpapers</span>
-                  </button>
-                  <button
-                    className={`calc-tier-btn ${budgetTier === 'premium' ? 'selected' : ''}`}
-                    onClick={() => setBudgetTier('premium')}
-                  >
-                    <span className="calc-tier-badge calc-tier-badge--gold">Most Popular</span>
-                    <strong>Premium Blend</strong>
-                    <span className="calc-tier-desc">Mural wallpaper + fluted louver accents</span>
-                  </button>
-                  <button
-                    className={`calc-tier-btn ${budgetTier === 'luxury' ? 'selected' : ''}`}
-                    onClick={() => setBudgetTier('luxury')}
-                  >
-                    <span className="calc-tier-badge">Ultra Luxury</span>
-                    <strong>Signature Bespoke</strong>
-                    <span className="calc-tier-desc">UV Marble + Acoustic Slats + Profile LEDs</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Room Summary Box */}
-              <div className="calc-summary">
-                <div className="calc-summary__box">
-                  <span className="calc-summary__eyebrow">Estimated Room Budget</span>
-                  <div className="calc-summary__price">
-                    ₹{currentRoomEstimate.min.toLocaleString('en-IN')} - ₹{currentRoomEstimate.max.toLocaleString('en-IN')}
-                  </div>
-                  <p className="calc-summary__note">
-                    Full turnkey wall transformation for standard {roomEstimates[roomType].size}.
-                  </p>
-
-                  <div className="calc-summary__breakdown">
-                    <div className="calc-summary__row">
-                      <span>Room Space:</span>
-                      <strong>{roomEstimates[roomType].title}</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Recommended Spec:</span>
-                      <strong>{currentRoomEstimate.spec}</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Scope:</span>
-                      <strong>Material + 3D Mockup + Laser Fitting</strong>
-                    </div>
-                    <div className="calc-summary__row">
-                      <span>Warranty:</span>
-                      <strong style={{ color: 'var(--color-gold-dark)' }}>10 Years Comprehensive</strong>
-                    </div>
-                  </div>
-
-                  <a
-                    href={getWhatsAppLink(`Hi CreateYouWallpapers, I used your Room Budget Estimator for ${roomEstimates[roomType].title} (${budgetTier.toUpperCase()} tier, ₹${currentRoomEstimate.min} - ₹${currentRoomEstimate.max}). Please send catalogs and design recommendations.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary calc-cta-btn"
-                  >
-                    <span>Discuss My Room on WhatsApp</span>
-                    <span>→</span>
-                  </a>
-
-                  <Link to="/get-quote" className="calc-quote-alt-link">
-                    Book Free Doorstep Consultation
-                  </Link>
-                </div>
-              </div>
+          <div className="calc__grid">
+            <div>
+              <Options
+                legend="1. Select target room feature"
+                name="roomType"
+                value={roomType}
+                onChange={setRoomType}
+                options={[
+                  { id: 'living', name: 'Living Room / TV Wall' },
+                  { id: 'bedroom', name: 'Master Bedroom Bedback' },
+                  { id: 'foyer', name: 'Foyer / Staircase Wall' },
+                ]}
+              />
+              <Options
+                legend="2. Choose finish level"
+                name="budgetTier"
+                value={budgetTier}
+                onChange={setBudgetTier}
+                options={[
+                  { id: 'value', name: 'Value Finish', side: 'Smart Budget', desc: 'Durable vinyl & non-woven wallpapers' },
+                  { id: 'premium', name: 'Premium Blend', side: 'Most Popular', desc: 'Mural wallpaper + fluted louver accents' },
+                  { id: 'luxury', name: 'Signature Bespoke', side: 'Ultra Luxury', desc: 'UV Marble + Acoustic Slats + Profile LEDs' },
+                ]}
+              />
             </div>
+            <Summary
+              label="Estimated room budget"
+              price={`₹${currentRoomEstimate.min.toLocaleString('en-IN')} to ₹${currentRoomEstimate.max.toLocaleString('en-IN')}`}
+              note={`Full turnkey wall transformation for standard ${roomEstimates[roomType].size}.`}
+              rows={[
+                ['Room space', roomEstimates[roomType].title],
+                ['Recommended spec', currentRoomEstimate.spec],
+                ['Scope', 'Material + 3D Mockup + Laser Fitting'],
+                ['Warranty', '10 Years Comprehensive'],
+              ]}
+              message={`Hi CreateYouWallpapers, I used your Room Budget Estimator for ${roomEstimates[roomType].title} (${budgetTier.toUpperCase()} tier, ₹${currentRoomEstimate.min} - ₹${currentRoomEstimate.max}). Please send catalogs and design recommendations.`}
+              cta="Discuss My Room on WhatsApp"
+              alt="Book Free Doorstep Consultation"
+            />
           </div>
         )}
+      </section>
 
-        {/* Value Props & Trust Banner */}
-        <div className="calc-trust-strip">
-          <div className="calc-trust-item">
-            <span className="calc-trust-icon">📐</span>
-            <div>
-              <strong>Laser Measurement</strong>
-              <p>Millimeter-accurate wall measurement at your doorstep</p>
+      <section className="section section--tint">
+        <div className="container columns">
+          {ASSURANCES.map((a) => (
+            <div key={a.title} className="column">
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
             </div>
-          </div>
-          <div className="calc-trust-item">
-            <span className="calc-trust-icon">🎨</span>
-            <div>
-              <strong>Free 3D Mockup</strong>
-              <p>Preview wallpaper/panels on your actual room photo</p>
-            </div>
-          </div>
-          <div className="calc-trust-item">
-            <span className="calc-trust-icon">⚡</span>
-            <div>
-              <strong>1-Day Installation</strong>
-              <p>Zero dust, zero mess execution by in-house carpenters</p>
-            </div>
-          </div>
-          <div className="calc-trust-item">
-            <span className="calc-trust-icon">🛡️</span>
-            <div>
-              <strong>10-Year Warranty</strong>
-              <p>Anti-termite, moisture-proof and fade-resistant guarantee</p>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
     </main>
   );
 }
