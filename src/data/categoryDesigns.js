@@ -171,14 +171,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'Transform Your Bedroom Walls',
         subtext: 'Free doorstep design catalog preview & laser measurement across Hyderabad.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Custom Sized Murals for Any Wall',
         subtext: 'No seam misalignment. Scaled precisely to your wall height and width.',
-        ctaText: 'BOOK CONSULTATION',
+        ctaText: 'Book Consultation',
         theme: 'gold'
       }
     ],
@@ -332,14 +332,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'Modern Wall Makeovers for Every Space',
         subtext: 'Laser-guided installation guarantees zero pattern mismatch along vertical joints.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Pair With Fluted Wood Panels',
         subtext: 'Combine geometric wallpapers with fluted panels for a high-end architectural feature wall.',
-        ctaText: 'EXPLORE PANELS',
+        ctaText: 'Explore Panels',
         theme: 'gold'
       }
     ],
@@ -492,14 +492,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'The Look of Natural Stone Without the Weight',
         subtext: 'Zero structural loading, quick 1-day installation, seamless bookmatched veining.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Also Explore UV Marble Sheets',
         subtext: 'Looking for a high-gloss rigid panel? Check our 3mm UV coated marble sheets.',
-        ctaText: 'VIEW UV MARBLE',
+        ctaText: 'View UV Marble',
         theme: 'gold'
       }
     ],
@@ -578,7 +578,7 @@ export const wallpaperDesignData = {
         id: 'tr-4',
         title: 'Emerald Rainforest Canopy Feature Wallpaper',
         spec: 'Size: 57 sq.ft roll • Non-Woven • Balcony Lounge',
-        image: 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef4?auto=format&fit=crop&w=800&q=80',
+        image: localImg('marble-wood-green-feature-wall'),
         finish: 'Deep Forest Matte',
         room: 'Lounge'
       },
@@ -652,14 +652,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'Bring Nature Indoors With Biophilic Design',
         subtext: 'Studies show natural greenery patterns reduce stress and create tranquil living spaces.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Combine With Artificial Plant Walls',
         subtext: 'Add 3D lush vertical garden panels to match your tropical wallpaper theme.',
-        ctaText: 'EXPLORE GREEN WALLS',
+        ctaText: 'Explore Green Walls',
         theme: 'gold'
       }
     ],
@@ -812,14 +812,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'Any Image, Any Size, Any Color',
         subtext: 'Share your high-res photo or Pinterest inspiration. Our studio formats it for your wall.',
-        ctaText: 'REQUEST CUSTOM QUOTE',
+        ctaText: 'Request Custom Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Free 3D Digital Room Mockup',
         subtext: 'Preview exactly how your custom wallpaper looks in your room before committing to print.',
-        ctaText: 'SEND YOUR PHOTO',
+        ctaText: 'Send Your Photo',
         theme: 'gold'
       }
     ],
@@ -839,7 +839,7 @@ export const wallpaperDesignData = {
     extendedIntro: [
       '3D wallpapers use advanced shadowing, perspective illustration, and heavy embossed vinyl substrates to trick the eye and turn ordinary flat drywall into dynamic sculptural features.',
       'From contemporary wave ripples and scallop arches to faux brick, stone textures, and geometric prisms, 3D patterns create dynamic shadow play when illuminated by directional downlights or warm LED strip lighting.',
-      'Durable, washable, and high-impact — ideal for home theater backdrops, TV walls, and commercial reception lounges.'
+      'Durable, washable, and high-impact; ideal for home theater backdrops, TV walls, and commercial reception lounges.'
     ],
     trendingTitle: 'Top Trending 3D Wallpaper Designs',
     trendingSubtitle: 'High-impact tactile reliefs and optical illusions chosen by modern interior stylists',
@@ -972,14 +972,14 @@ export const wallpaperDesignData = {
         position: 3,
         headline: 'Add Real Dimension to Flat Walls',
         subtext: 'Enhance your 3D wallpaper with cove lighting or warm spotlights for dramatic shadows.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Also Compare Real 3D Wall Panels',
         subtext: 'We also offer solid PVC, charcoal, and polyurethane 3D relief wall panels.',
-        ctaText: 'VIEW 3D WALL PANELS',
+        ctaText: 'View 3D Wall Panels',
         theme: 'gold'
       }
     ],
@@ -1135,14 +1135,14 @@ export const wallPanelDesignData = {
         position: 3,
         headline: '100% Termite Proof & Water Resistant WPC',
         subtext: 'Engineered wood-plastic composite that never warps, rots, or requires polishing.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Integrated LED Strip Lighting Channels',
         subtext: 'Our fluted panels feature built-in aluminum extrusion slots for concealed ambient lighting.',
-        ctaText: 'TALK TO AN EXPERT',
+        ctaText: 'Talk to an Expert',
         theme: 'gold'
       }
     ],
@@ -1295,14 +1295,14 @@ export const wallPanelDesignData = {
         position: 3,
         headline: 'Mirror-Like Polish With Zero Maintenance',
         subtext: 'No waxing, no sealing, no grout lines. Wipes spotless with regular glass cleaner.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: '1-Day Quick Wall Makeover',
         subtext: 'Installs directly over old tiles, plastered walls, or plywood backings without demolition.',
-        ctaText: 'SCHEDULE MEASUREMENT',
+        ctaText: 'Schedule Measurement',
         theme: 'gold'
       }
     ],
@@ -1455,14 +1455,14 @@ export const wallPanelDesignData = {
         position: 3,
         headline: 'Permanently Solve Damp Wall Headaches',
         subtext: '100% moisture-proof PVC panels conceal efflorescence and flaking paint permanently.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Classic Parisian Wall Moulding & Framing',
         subtext: 'Elevate your bedroom or living room with architectural wall frames and picture mouldings.',
-        ctaText: 'EXPLORE MOULDINGS',
+        ctaText: 'Explore Mouldings',
         theme: 'gold'
       }
     ],
@@ -1541,7 +1541,7 @@ export function getCategoryDesignData(slug) {
       `Engineered for longevity, our products resist moisture, withstand regular household cleaning, and maintain rich pigmentation under natural and architectural lighting.`,
       `Create You Wallpapers provides full-service installation across Hyderabad, including complimentary in-home catalog previews, laser measurements, and precision installation by our in-house master craftsmen.`
     ],
-    trendingTitle: `🔥 Top Trending ${titleWords} Designs`,
+    trendingTitle: `Top Trending ${titleWords} Designs`,
     trendingSubtitle: `Selected by Hyderabad homeowners and interior architects this season`,
     trendingDesigns: [
       {
@@ -1575,14 +1575,14 @@ export function getCategoryDesignData(slug) {
         position: 3,
         headline: 'Transform Your Walls Starting Today',
         subtext: 'Doorstep catalog preview & laser measurement service anywhere in Hyderabad.',
-        ctaText: 'GET FREE QUOTE',
+        ctaText: 'Get Free Quote',
         theme: 'dark'
       },
       {
         position: 8,
         headline: 'Professional Installation Guaranteed',
         subtext: 'Installed cleanly by trained in-house specialists with 100% satisfaction assurance.',
-        ctaText: 'BOOK CONSULTATION',
+        ctaText: 'Book Consultation',
         theme: 'gold'
       }
     ],
