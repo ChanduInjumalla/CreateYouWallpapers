@@ -1,76 +1,8 @@
-/* ============================================================
-   GALLERY CARD — Image card with improved caption visibility
-   ============================================================ */
+.gallery-card { display: block; }
+.gallery-card img { width: 100%; object-fit: cover; background: var(--color-line); }
+.gallery-card span { display: block; margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; }
+.gallery-card:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 
-.gallery-card {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: var(--border-radius-md);
-  text-decoration: none;
-  aspect-ratio: var(--card-aspect, 4/3);
-  transition: transform 0.4s ease;
+@media (max-width: 560px) {
+  .gallery-card span { font-size: var(--text-sm); }
 }
-
-.gallery-card:hover {
-  transform: scale(1.02);
-}
-
-.gallery-card__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.5s ease;
-}
-
-.gallery-card:hover .gallery-card__img {
-  transform: scale(1.05);
-}
-
-/* Improved gradient overlay — subtle at top, darker at bottom for text readability */
-.gallery-card__overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.65) 0%,
-    rgba(0, 0, 0, 0.2) 35%,
-    transparent 60%
-  );
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.gallery-card:hover .gallery-card__overlay {
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.72) 0%,
-    rgba(0, 0, 0, 0.25) 40%,
-    transparent 65%
-  );
-}
-
-/* Caption — white, clearly readable, elegant weight */
-.gallery-card__caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: var(--space-md) var(--space-md) var(--space-md);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: var(--font-size-sm);
-  font-weight: 450;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  z-index: 1;
-}
-
-@media (max-width: 600px) {
-  .gallery-card__caption {
-    padding: 8px 10px;
-    font-size: 0.72rem;
-    line-height: 1.25;
-  }
-}
-
