@@ -4,27 +4,31 @@ import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import PageIntro from '../../components/PageIntro/PageIntro';
 import CategoryCard from '../../components/CategoryCard/CategoryCard';
 import FAQ from '../../components/FAQ/FAQ';
+import Trending from '../../components/Trending/Trending';
 import CategoryPageTemplate from '../../components/CategoryPageTemplate/CategoryPageTemplate';
 import { wallpaperCategories, getWallpaperBySlug } from '../../data/wallpapers';
 import { getCategoryDesignData } from '../../data/categoryDesigns';
 import { faqs } from '../../data/siteData';
-import './Wallpapers.css';
 
-/* ── Hub Page ── */
+const TRENDING = [
+  { title: 'Floral & Botanical Wallpapers', subtitle: 'Timeless botanical and floral patterns', spec: '180+ Designs', tag: 'Bestseller', image: '/gallery/peacock-wallpaper-design-warm.jpeg', to: '/floral-wallpaper' },
+  { title: 'Geometric & Architectural Wallpapers', subtitle: 'Bold lines, symmetry & modern statements', spec: '150+ Designs', tag: 'Modern Pick', image: '/gallery/geometric-leaf-wallpaper-dark.jpeg', to: '/geometric-wallpaper' },
+  { title: 'Marble & Stone Effect Wallpapers', subtitle: 'Opulent natural stone veining for feature walls', spec: '120+ Designs', tag: 'Luxury Trend', image: '/gallery/marble-fluted-hallway-design.jpeg', to: '/marble-effect-wallpaper' },
+];
+
 export function WallpapersHub() {
   useSEO({
     title: 'Wallpaper Designs for Homes | CreateYouWallpapers Hyderabad',
-    description: 'Explore our complete wallpaper collection — floral, geometric, marble, tropical, 3D, metallic, and more. Professional installation in Hyderabad.',
+    description: 'Explore our complete wallpaper collection: floral, geometric, marble, tropical, 3D, metallic, and more. Professional installation in Hyderabad.',
   });
 
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Wallpapers' }]} />
 
       <PageIntro
-        eyebrow="Collection"
         title="Wallpaper Designs for Homes and Interiors"
-        desc="Explore our curated wallpaper collections — each designed to transform the character of a room with pattern, colour, and texture."
+        desc="Explore our curated wallpaper collections, each designed to transform the character of a room with pattern, colour, and texture."
         image="/gallery/wallpaper-shop-rolls-collection.jpeg"
         imageAlt="Wallpaper Designs Collection"
         columns={[
@@ -39,92 +43,38 @@ export function WallpapersHub() {
         ]}
       />
 
-      {/* Trending Section */}
-      <section className="section" style={{ paddingBottom: '0' }}>
-        <div className="container">
-          <div className="cat-page__trending-container" style={{ marginBottom: '0' }}>
-            <div className="cat-page__trending-header">
-              <div className="cat-page__flame-badge" aria-hidden="true">🔥</div>
-              <div className="cat-page__trending-titles">
-                <h2>Top Trending Wallpaper Styles</h2>
-                <p>Most requested wallpaper collections chosen by Hyderabad homeowners</p>
-              </div>
-            </div>
-            <div className="cat-page__trending-grid">
-              <div className="cat-trending-card">
-                <div className="cat-trending-card__img-wrap">
-                  <img src="/gallery/gold-leaf-pattern-wallpaper.jpeg" alt="Floral Wallpaper" loading="lazy" />
-                  <span className="cat-trending-card__badge">Bestseller</span>
-                </div>
-                <div className="cat-trending-card__body">
-                  <h3 className="cat-trending-card__title">Floral &amp; Botanical Wallpapers</h3>
-                  <p className="cat-trending-card__sub">Timeless botanical and floral patterns</p>
-                  <div className="cat-trending-card__footer">
-                    <span className="cat-trending-card__spec">180+ Designs</span>
-                    <Link to="/floral-wallpaper" className="cat-trending-card__cta">Explore Designs →</Link>
-                  </div>
-                </div>
-              </div>
-              <div className="cat-trending-card">
-                <div className="cat-trending-card__img-wrap">
-                  <img src="/gallery/geometric-leaf-wallpaper-dark.jpeg" alt="Geometric Wallpaper" loading="lazy" />
-                  <span className="cat-trending-card__badge">Modern Pick</span>
-                </div>
-                <div className="cat-trending-card__body">
-                  <h3 className="cat-trending-card__title">Geometric &amp; Architectural Wallpapers</h3>
-                  <p className="cat-trending-card__sub">Bold lines, symmetry &amp; modern statements</p>
-                  <div className="cat-trending-card__footer">
-                    <span className="cat-trending-card__spec">150+ Designs</span>
-                    <Link to="/geometric-wallpaper" className="cat-trending-card__cta">Explore Designs →</Link>
-                  </div>
-                </div>
-              </div>
-              <div className="cat-trending-card">
-                <div className="cat-trending-card__img-wrap">
-                  <img src="/gallery/luxury-marble-fluted-panel-living-room.jpeg" alt="Marble Effect Wallpaper" loading="lazy" />
-                  <span className="cat-trending-card__badge">Luxury Trend</span>
-                </div>
-                <div className="cat-trending-card__body">
-                  <h3 className="cat-trending-card__title">Marble &amp; Stone Effect Wallpapers</h3>
-                  <p className="cat-trending-card__sub">Opulent natural stone veining for feature walls</p>
-                  <div className="cat-trending-card__footer">
-                    <span className="cat-trending-card__spec">120+ Designs</span>
-                    <Link to="/marble-effect-wallpaper" className="cat-trending-card__cta">Explore Designs →</Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Trending
+        title="Top Trending Wallpaper Styles"
+        subtitle="Most requested wallpaper collections chosen by Hyderabad homeowners"
+        items={TRENDING}
+      />
 
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Browse Styles</span>
             <h2>Explore Wallpaper Categories</h2>
           </div>
           <div className="grid grid--3">
-            {wallpaperCategories.map((w, i) => (
-              <CategoryCard key={w.id} {...w} index={i} />
+            {wallpaperCategories.map((w) => (
+              <CategoryCard key={w.id} {...w} />
             ))}
           </div>
         </div>
       </section>
-      <section className="section section--cream">
-        <div className="container">
-          <div className="wallpaper-hub__info">
-            <h2>Why Wallpaper?</h2>
+      <section className="section section--tint">
+        <div className="container split">
+          <h2>Why Wallpaper?</h2>
+          <div className="split__body">
             <p>Wallpaper adds visual depth, pattern, and personality to walls in a way paint alone cannot. From subtle textures to bold statements, wallpaper transforms spaces with minimal disruption and maximum impact.</p>
-            <p>Our collection spans 11 distinct styles — floral, geometric, marble effect, tropical, wood effect, metallic, abstract, 3D, grasscloth, natural, and custom — ensuring a perfect match for every room and design vision.</p>
-            <div className="wallpaper-hub__cta-row">
+            <p>Our collection spans 11 distinct styles (floral, geometric, marble effect, tropical, wood effect, metallic, abstract, 3D, grasscloth, natural, and custom), ensuring a perfect match for every room and design vision.</p>
+            <div className="btn-row">
               <Link to="/get-quote" className="btn btn--primary">Request a Quote</Link>
               <Link to="/wallpaper-installation" className="btn btn--secondary">Installation Service</Link>
             </div>
           </div>
         </div>
       </section>
-      <FAQ items={faqs.slice(0, 4)} title="Wallpaper Questions" />
+      <FAQ items={faqs.slice(0, 4)} title="Wallpaper Questions" tint={false} />
     </main>
   );
 }
@@ -137,11 +87,11 @@ export function WallpaperCategory() {
 
   if (!wp) {
     return (
-      <main className="page-top">
-        <div className="container section">
+      <main className="status">
+        <div className="container">
           <h1>Wallpaper Not Found</h1>
           <p>Sorry, this wallpaper category does not exist.</p>
-          <Link to="/wallpapers" className="btn btn--primary">View All Wallpapers</Link>
+          <div className="btn-row"><Link to="/wallpapers" className="btn btn--primary">View All Wallpapers</Link></div>
         </div>
       </main>
     );
