@@ -42,7 +42,7 @@ export const BUSINESS = {
   },
 
   /* Hours — update when verified */
-  hours: 'Mon – Sat: 10:00 AM – 7:00 PM',
+  hours: 'Mon to Sat, 10:00 AM to 7:00 PM',
 };
 
 export const getPhoneLink = () => `tel:${BUSINESS.phone}`;
