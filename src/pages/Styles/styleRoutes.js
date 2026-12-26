@@ -50,7 +50,7 @@ export const styles = [
     h1: 'Nature Inspired Wall Design for Homes in Hyderabad',
     seoTitle: 'Nature Inspired Wall Design in Hyderabad | CreateYouWallpapers',
     meta: 'Nature-inspired wall designs with botanical and organic patterns.',
-    desc: 'Nature-inspired wall design brings the outdoors in — through botanical prints, leaf patterns, stone textures, wood effects, and organic colour palettes. It creates restorative, grounding spaces connected to the natural world.',
+    desc: 'Nature-inspired wall design brings the outdoors in through botanical prints, leaf patterns, stone textures, wood effects, and organic colour palettes. It creates restorative, grounding spaces connected to the natural world.',
     bg: 'green'
   }
 ];

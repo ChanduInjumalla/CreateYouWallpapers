@@ -2,7 +2,15 @@ import { Link, useLocation } from 'react-router-dom';
 import CategoryPageTemplate from '../../components/CategoryPageTemplate/CategoryPageTemplate';
 import { getCategoryDesignData } from '../../data/categoryDesigns';
 import { styles } from './styleRoutes';
-import '../Wallpapers/Wallpapers.css';
+
+const STYLE_IMAGES = {
+  'modern-wallpaper-design': '/gallery/designer-feature-wall-fluted.jpeg',
+  'minimalist-wallpaper-design': '/gallery/fluted-panel-shelving-interior.jpeg',
+  'luxury-wallpaper-design': '/gallery/luxury-marble-fluted-panel-living-room.jpeg',
+  'contemporary-wall-design': '/gallery/marble-fluted-panel-feature-wall.jpeg',
+  'traditional-wall-design': '/gallery/luxury-fluted-panel-feather-wall.jpeg',
+  'nature-inspired-wall-design': '/gallery/tropical-palace-wallpaper-mural.jpeg',
+};
 
 export default function StylePage() {
   const location = useLocation();
@@ -11,11 +19,11 @@ export default function StylePage() {
 
   if (!style) {
     return (
-      <main className="page-top">
-        <div className="container section">
+      <main className="status">
+        <div className="container">
           <h1>Style Not Found</h1>
           <p>Sorry, this design style category does not exist.</p>
-          <Link to="/wallpapers" className="btn btn--primary">View Wallpapers</Link>
+          <div className="btn-row"><Link to="/wallpapers" className="btn btn--primary">View Wallpapers</Link></div>
         </div>
       </main>
     );
@@ -38,7 +46,7 @@ export default function StylePage() {
     .map(s => ({
       name: s.name,
       url: `/${s.id}`,
-      image: '/gallery/luxury-marble-fluted-panel-living-room.jpeg',
+      image: STYLE_IMAGES[s.id],
       slug: s.id
     }));
 
