@@ -55,7 +55,7 @@ export const wallPanelCategories = [
     seoTitle: 'PVC Panels in Hyderabad | CreateYouWallpapers',
     metaDescription: 'Durable, versatile PVC wall panels in a range of finishes. Waterproof and easy to install. CreateYouWallpapers Hyderabad.',
     shortDescription: 'Lightweight, waterproof panels available in diverse finishes and colours.',
-    description: 'PVC panels offer a practical, cost-effective wall covering solution. Waterproof and easy to maintain, they come in a wide range of colours, patterns, and textures — from wood grain to marble and solid colours — making them suitable for bathrooms, kitchens, and general wall applications.',
+    description: 'PVC panels offer a practical, cost-effective wall covering solution. Waterproof and easy to maintain, they come in a wide range of colours, patterns, and textures, from wood grain to marble and solid colours, making them suitable for bathrooms, kitchens, and general wall applications.',
     suitableRooms: ['Bathroom', 'Kitchen', 'Commercial', 'Any Room'],
     placeholderBg: 'cool',
     image: '/gallery/3d-diamond-panel-installation.jpeg',
