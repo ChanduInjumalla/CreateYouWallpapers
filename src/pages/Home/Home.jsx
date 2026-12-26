@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../../utils/seo';
+import { useTimedPopup } from '../../utils/useTimedPopup';
 import Hero from '../../components/Hero/Hero';
 import LeadForm from '../../components/LeadForm/LeadForm';
 import CategoryCard from '../../components/CategoryCard/CategoryCard';
@@ -52,79 +53,13 @@ export default function Home() {
     description: 'Premium wallpaper, 3D wall panels, and interior surface solutions for homes and commercial spaces in Hyderabad. Explore designs and get a free consultation.',
   });
 
-  const [showLead, setShowLead] = useState(false);
-  const lastClosedRef = useRef(Date.now());
-
-  // Initial popup on page load after 3 seconds
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem('cyw_lead_submitted')) return;
-    } catch {}
-
-    const timer = setTimeout(() => {
-      try {
-        if (!sessionStorage.getItem('cyw_lead_submitted')) {
-          setShowLead(true);
-        }
-      } catch {
-        setShowLead(true);
-      }
-    }, 3000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Recurring popup every 15 seconds while browsing or scrolling when closed
-  useEffect(() => {
-    if (showLead) return;
-
-    try {
-      if (sessionStorage.getItem('cyw_lead_submitted')) return;
-    } catch {}
-
-    // Time-based trigger: shows every 15 seconds after being closed
-    const intervalTimer = setTimeout(() => {
-      try {
-        if (!sessionStorage.getItem('cyw_lead_submitted')) {
-          setShowLead(true);
-        }
-      } catch {
-        setShowLead(true);
-      }
-    }, 15000);
-
-    // Scroll-based trigger: while user is scrolling, re-trigger if 15s have elapsed
-    const handleScroll = () => {
-      if (Date.now() - lastClosedRef.current >= 15000) {
-        try {
-          if (!sessionStorage.getItem('cyw_lead_submitted')) {
-            setShowLead(true);
-          }
-        } catch {
-          setShowLead(true);
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      clearTimeout(intervalTimer);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [showLead]);
-
-  const openLead = () => setShowLead(true);
-  const closeLead = () => {
-    lastClosedRef.current = Date.now();
-    setShowLead(false);
-  };
+  const lead = useTimedPopup('cyw_lead_submitted');
 
   return (
     <main>
-      <Hero onOpenConsultation={openLead} />
+      <Hero onOpenConsultation={lead.open} />
 
-      {showLead && <LeadForm onClose={closeLead} />}
+      {lead.isOpen && <LeadForm onClose={lead.close} />}
 
       <section className="section">
         <div className="container">
