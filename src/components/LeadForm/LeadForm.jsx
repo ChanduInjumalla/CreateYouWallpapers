@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getWhatsAppLink } from '../../data/business';
+import Field, { FormSuccess } from '../Field/Field';
+import { CloseIcon } from '../Icons/Icons';
 import './LeadForm.css';
 
 export default function LeadForm({ onClose }) {
@@ -7,28 +9,25 @@ export default function LeadForm({ onClose }) {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState({});
 
-  // Close on Escape key & lock body scroll while modal is open
+  // Close on Escape and lock page scroll while open
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
+      if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
-
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
   }, [onClose]);
 
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
   const validate = () => {
     const e = {};
     if (!form.name.trim()) e.name = 'Please enter your name';
-    if (!form.phone.trim() || form.phone.trim().length < 10) {
-      e.phone = 'Please enter a valid 10-digit phone number';
-    }
+    if (!form.phone.trim() || form.phone.trim().length < 10) e.phone = 'Please enter a valid 10-digit phone number';
     if (!form.interest) e.interest = 'Please select what you are looking for';
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -41,105 +40,39 @@ export default function LeadForm({ onClose }) {
     setSubmitted(true);
     try {
       sessionStorage.setItem('cyw_lead_submitted', '1');
-      sessionStorage.setItem(
-        'cyw_lead_data',
-        JSON.stringify({ ...form, date: new Date().toISOString() })
-      );
-    } catch {}
+      sessionStorage.setItem('cyw_lead_data', JSON.stringify({ ...form, date: new Date().toISOString() }));
+    } catch { /* storage is optional */ }
   };
 
-  const whatsappMessage = `Hi CreateYouWallpapers, I want to book a free consultation for ${form.interest || 'wall decor'}. My name is ${form.name || ''}.`;
-  const whatsappUrl = getWhatsAppLink(whatsappMessage);
+  const whatsappUrl = getWhatsAppLink(
+    `Hi CreateYouWallpapers, I want to book a free consultation for ${form.interest || 'wall decor'}. My name is ${form.name || ''}.`
+  );
 
   return (
-    <div
-      className="lead-modal-overlay"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="lead-modal-title"
-    >
-      <div className="lead-form" onClick={(e) => e.stopPropagation()}>
-        <button
-          type="button"
-          className="lead-form__close"
-          onClick={onClose}
-          aria-label="Close consultation form"
-        >
-          ✕
-        </button>
+    <div className="modal" onClick={onClose} role="dialog" aria-modal="true" aria-label="Book a free consultation">
+      <div className="modal__card" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modal__close" onClick={onClose} aria-label="Close consultation form"><CloseIcon size={22} /></button>
 
         {submitted ? (
-          <div className="lead-form__success">
-            <div className="lead-form__success-icon">✓</div>
-            <h3 className="lead-form__title">Thank You!</h3>
-            <p className="lead-form__desc">
-              We've received your request. Our wall decor design consultant will call you shortly with catalog samples.
-            </p>
-            <div className="lead-form__actions">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--whatsapp"
-                style={{ width: '100%', marginBottom: '10px' }}
-              >
-                💬 Chat on WhatsApp Now
-              </a>
-              <button
-                type="button"
-                className="lead-form__pill-btn"
-                style={{ width: '100%' }}
-                onClick={onClose}
-              >
-                Continue Browsing
-              </button>
-            </div>
-          </div>
+          <FormSuccess title="Thank You!">
+            <p>We've received your request. Our wall decor design consultant will call you shortly with catalog samples.</p>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--full">Chat on WhatsApp Now</a>
+            <button type="button" className="btn btn--secondary btn--full" onClick={onClose}>Continue Browsing</button>
+          </FormSuccess>
         ) : (
           <>
-            <div className="lead-form__header">
-              <span className="lead-form__badge">Doorstep Consultation</span>
-              <h3 id="lead-modal-title" className="lead-form__title">
-                Book Free Consultation
-              </h3>
-              <p className="lead-form__desc">
-                Get free site measurements &amp; expert design catalog at your home.
-              </p>
-            </div>
+            <h2 className="modal__title">Book Free Consultation</h2>
+            <p className="modal__text">Get free site measurements and an expert design catalog at your home.</p>
 
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="form-group">
-                <input
-                  type="text"
-                  className={`form-input ${errors.name ? 'error' : ''}`}
-                  placeholder="Your Full Name *"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  aria-label="Your Name"
-                />
-                {errors.name && <span className="form-error">{errors.name}</span>}
-              </div>
-
-              <div className="form-group">
-                <input
-                  type="tel"
-                  className={`form-input ${errors.phone ? 'error' : ''}`}
-                  placeholder="Phone Number (10 digits) *"
-                  value={form.phone}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  aria-label="Phone number"
-                />
-                {errors.phone && <span className="form-error">{errors.phone}</span>}
-              </div>
-
-              <div className="form-group">
-                <select
-                  className={`form-select ${errors.interest ? 'error' : ''}`}
-                  value={form.interest}
-                  onChange={(e) => setForm({ ...form, interest: e.target.value })}
-                  aria-label="Select service or product"
-                >
+            <form onSubmit={handleSubmit} noValidate className="form">
+              <Field label="Full name *" error={errors.name}>
+                <input type="text" autoComplete="name" value={form.name} onChange={set('name')} />
+              </Field>
+              <Field label="Phone number (10 digits) *" error={errors.phone}>
+                <input type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} />
+              </Field>
+              <Field label="What are you looking for?" error={errors.interest}>
+                <select value={form.interest} onChange={set('interest')}>
                   <option value="wallpaper">Custom Wallpapers (3D, Floral, Texture)</option>
                   <option value="wall-panels">3D Wall Panels &amp; Fluted Louvers</option>
                   <option value="uv-marble">UV Marble Sheets &amp; Stone Panels</option>
@@ -147,29 +80,12 @@ export default function LeadForm({ onClose }) {
                   <option value="renovation">Complete Wall &amp; Interior Makeover</option>
                   <option value="other">Other Inquiries</option>
                 </select>
-                {errors.interest && <span className="form-error">{errors.interest}</span>}
-              </div>
-
-              <button type="submit" className="lead-form__pill-btn" style={{ width: '100%' }}>
-                BOOK FREE CONSULTATION
-              </button>
-
-              <div className="lead-form__trust">
-                <span>✓ Free Site Visit</span>
-                <span>✓ 10-Yr Warranty*</span>
-                <span>✓ Instant Callback</span>
-              </div>
-
-              <div className="lead-form__wa-row">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lead-form__wa-link"
-                >
-                  <span>Need instant help?</span> <strong>Chat on WhatsApp →</strong>
-                </a>
-              </div>
+              </Field>
+              <button type="submit" className="btn btn--primary btn--full">Book Free Consultation</button>
+              <p className="form__note">Free site visit, 10-year warranty* and an instant callback.</p>
+              <p className="form__note">
+                Need instant help? <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+              </p>
             </form>
           </>
         )}
