@@ -54,7 +54,7 @@ export function WallpapersHub() {
           <div className="section-header">
             <h2>Explore Wallpaper Categories</h2>
           </div>
-          <div className="grid grid--3">
+          <div className="grid grid--lead">
             {wallpaperCategories.map((w) => (
               <CategoryCard key={w.id} {...w} />
             ))}
