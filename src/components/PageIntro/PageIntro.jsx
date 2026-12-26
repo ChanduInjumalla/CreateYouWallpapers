@@ -5,12 +5,14 @@ export default function PageIntro({ title, desc, image, imageAlt, columns, child
   return (
     <section className={`page-intro ${image ? '' : 'page-intro--plain'}`}>
       <div className="container page-intro__top">
-        <div className="page-intro__text">
-          <h1>{title}</h1>
-          {desc && <p>{desc}</p>}
-          {children}
+        <div className="page-intro__inner">
+          <div className="page-intro__text">
+            <h1>{title}</h1>
+            {desc && <p>{desc}</p>}
+            {children}
+          </div>
+          {image && <div className="page-intro__image"><img src={image} alt={imageAlt || title} /></div>}
         </div>
-        {image && <img src={image} alt={imageAlt || title} />}
       </div>
       {columns?.length > 0 && (
         <div className="container page-intro__columns">
