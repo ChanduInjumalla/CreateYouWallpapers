@@ -1,8 +1,11 @@
-.gallery-card { display: block; }
-.gallery-card img { width: 100%; object-fit: cover; background: var(--color-line); }
-.gallery-card span { display: block; margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.45; }
-.gallery-card:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.gallery-card { display: flex; flex-direction: column; padding: clamp(0.4375rem, 0.35rem + 0.35vw, 0.625rem); border-radius: var(--radius-card); background: var(--card); }
+.gallery-card__image { display: block; overflow: hidden; border-radius: var(--radius-image); }
+.gallery-card img { width: 100%; object-fit: cover; background: var(--color-line); transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.gallery-card:hover img { transform: scale(1.04); }
+.gallery-card__caption { padding: 0.75rem 0.5rem 0.375rem; color: var(--color-ink); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+.section--green .gallery-card__caption { color: #fff; }
 
-@media (max-width: 560px) {
-  .gallery-card span { font-size: var(--text-sm); }
+@media (max-width: 680px) {
+  .gallery-card__caption { padding: 0.5rem 0.375rem 0.25rem; font-size: 0.8125rem; line-height: 1.35; }
+  .grid--3 > .gallery-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
