@@ -1,18 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../../utils/seo';
+import CtaBand from '../../components/CtaBand/CtaBand';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import PageIntro from '../../components/PageIntro/PageIntro';
 import GalleryCard from '../../components/GalleryCard/GalleryCard';
+import { CloseIcon, NextIcon, PrevIcon } from '../../components/Icons/Icons';
 import { galleryImages, galleryCategories } from '../../data/galleryData';
-import '../Wallpapers/Wallpapers.css';
 import './Gallery.css';
 
 export function GalleryPage() {
   useSEO({ title: 'Wallpaper and Wall Panel Gallery | CreateYouWallpapers', description: 'Browse our gallery of wallpaper and wall panel installations for homes and commercial spaces in Hyderabad.' });
   const [filter, setFilter] = useState('all');
   const [lightbox, setLightbox] = useState(null);
-  const filtered = filter === 'all' ? galleryImages : galleryImages.filter(i => i.category === filter);
+  const shown = filter === 'wall-panels' ? ['fluted-panels', '3d-panels'] : [filter];
+  const filtered = filter === 'all' ? galleryImages : galleryImages.filter(i => shown.includes(i.category));
 
   const openLightbox = (index) => setLightbox(index);
   const closeLightbox = () => setLightbox(null);
@@ -31,23 +33,24 @@ export function GalleryPage() {
   }, [lightbox, filtered.length]);
 
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Gallery' }]} />
 
       <PageIntro
-        eyebrow="Portfolio"
         title="Wallpaper and Wall Panel Gallery"
         desc="Browse our collection of 50+ real wallpaper, wall panel, and feature wall installations across Hyderabad."
         image="/gallery/wallpaper-display-wall-showroom.jpeg"
         imageAlt="Gallery Portfolio"
       />
 
-      <section className="section"><div className="container">
-        <div className="gallery-filters">
+      <section className="section section--flush"><div className="container">
+        <div className="filters" role="group" aria-label="Filter photos">
           {galleryCategories.map(f => (
             <button
               key={f.id}
-              className={`gallery-filter ${filter === f.id ? 'gallery-filter--active' : ''}`}
+              type="button"
+              aria-pressed={filter === f.id}
+              className={filter === f.id ? 'is-active' : ''}
               onClick={() => { setFilter(f.id); setLightbox(null); }}
             >
               {f.label}
@@ -56,29 +59,17 @@ export function GalleryPage() {
         </div>
         <div className="gallery-masonry">
           {filtered.map((item, idx) => (
-            <div
-              key={item.src}
-              className="gallery-item"
-              onClick={() => openLightbox(idx)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') openLightbox(idx); }}
-              aria-label={`View ${item.alt}`}
-            >
+            <button key={item.src} type="button" onClick={() => openLightbox(idx)}>
               <img src={item.src} alt={item.alt} loading="lazy" />
-              <div className="gallery-item__overlay">
-                <span className="gallery-item__badge">View Photo</span>
-                <span className="gallery-item__caption">{item.alt}</span>
-              </div>
-            </div>
+            </button>
           ))}
         </div>
       </div></section>
 
       {lightbox !== null && filtered[lightbox] && (
         <div className="lightbox" onClick={closeLightbox} role="dialog" aria-modal="true" aria-label="Image lightbox">
-          <button className="lightbox__close" onClick={closeLightbox} aria-label="Close">✕</button>
-          <button className="lightbox__nav lightbox__nav--prev" onClick={e => { e.stopPropagation(); prevImage(); }} aria-label="Previous">‹</button>
+          <button className="lightbox__close" onClick={closeLightbox} aria-label="Close"><CloseIcon size={26} /></button>
+          <button className="lightbox__nav lightbox__nav--prev" onClick={e => { e.stopPropagation(); prevImage(); }} aria-label="Previous"><PrevIcon size={28} /></button>
           <div className="lightbox__content" onClick={e => e.stopPropagation()}>
             <img src={filtered[lightbox].src} alt={filtered[lightbox].alt} />
             <div className="lightbox__footer">
@@ -86,11 +77,13 @@ export function GalleryPage() {
               <p className="lightbox__caption">{filtered[lightbox].alt}</p>
             </div>
           </div>
-          <button className="lightbox__nav lightbox__nav--next" onClick={e => { e.stopPropagation(); nextImage(); }} aria-label="Next">›</button>
+          <button className="lightbox__nav lightbox__nav--next" onClick={e => { e.stopPropagation(); nextImage(); }} aria-label="Next"><NextIcon size={28} /></button>
         </div>
       )}
 
-      <section className="section section--dark" style={{ textAlign: 'center' }}><div className="container"><h2 style={{ color: '#fff' }}>Like What You See?</h2><p style={{ color: 'rgba(255,255,255,.7)', marginBottom: 'var(--space-xl)' }}>Get a similar look for your space.</p><Link to="/get-quote" className="btn btn--primary btn--lg">Get a Quote</Link></div></section>
+      <CtaBand title="Like What You See?" text="Get a similar look for your space.">
+        <Link to="/get-quote" className="btn btn--white">Get a Quote</Link>
+      </CtaBand>
     </main>
   );
 }
@@ -99,11 +92,10 @@ export function ProjectsPage() {
   useSEO({ title: 'Wallpaper and Wall Panel Projects | CreateYouWallpapers', description: 'Explore our completed wallpaper and wall panel projects across Hyderabad.' });
   const featuredProjects = galleryImages.filter(i => ['feature-walls', 'fluted-panels'].includes(i.category)).slice(0, 6);
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Projects' }]} />
 
       <PageIntro
-        eyebrow="Projects"
         title="Wallpaper and Wall Panel Projects"
         desc="Explore installations and transformations from our portfolio across homes, apartments, and commercial venues in Hyderabad."
         image="/gallery/designer-feature-wall-fluted.jpeg"
@@ -130,7 +122,7 @@ export function ProjectsPage() {
         ]}
       />
 
-      <section className="section"><div className="container">
+      <section className="section section--tint"><div className="container">
         <div className="grid grid--3">
           {featuredProjects.map(item => (
             <GalleryCard key={item.src} src={item.src} alt={item.alt} />
@@ -138,20 +130,21 @@ export function ProjectsPage() {
         </div>
       </div></section>
 
-      <section className="section section--dark" style={{ textAlign: 'center' }}><div className="container"><h2 style={{ color: '#fff' }}>Start Your Project</h2><p style={{ color: 'rgba(255,255,255,.7)', marginBottom: 'var(--space-xl)' }}>Get in touch with our team for consultation and pricing.</p><Link to="/get-quote" className="btn btn--primary btn--lg">Get a Quote</Link></div></section>
+      <CtaBand title="Start Your Project" text="Get in touch with our team for consultation and pricing.">
+        <Link to="/get-quote" className="btn btn--white">Get a Quote</Link>
+      </CtaBand>
     </main>
   );
 }
 
 export function BeforeAfterPage() {
-  useSEO({ title: 'Before and After Wallpaper and Wall Panel Projects', description: 'See stunning wall transformations — before and after wallpaper and wall panel installations.' });
+  useSEO({ title: 'Before and After Wallpaper and Wall Panel Projects', description: 'See stunning wall transformations: before and after wallpaper and wall panel installations.' });
   const transformations = galleryImages.filter(i => i.category === 'feature-walls').slice(0, 4);
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Before & After' }]} />
 
       <PageIntro
-        eyebrow="Transformations"
         title="Before and After Wall Transformations"
         desc="See how wallpaper and wall panels transform ordinary walls into extraordinary features."
         image="/gallery/luxury-marble-fluted-panel-living-room.jpeg"
@@ -178,15 +171,17 @@ export function BeforeAfterPage() {
         ]}
       />
 
-      <section className="section"><div className="container">
+      <section className="section section--tint"><div className="container">
         <div className="grid grid--2">
           {transformations.map(item => (
-            <GalleryCard key={item.src} src={item.src} alt={item.alt} aspect="16/9" />
+            <GalleryCard key={item.src} src={item.src} alt={item.alt} aspect="1" />
           ))}
         </div>
       </div></section>
 
-      <section className="section section--dark" style={{ textAlign: 'center' }}><div className="container"><h2 style={{ color: '#fff' }}>Start Your Wall Transformation</h2><p style={{ color: 'rgba(255,255,255,.7)', marginBottom: 'var(--space-xl)' }}>Get a free consultation and see what's possible.</p><Link to="/get-quote" className="btn btn--primary btn--lg">Get a Quote</Link></div></section>
+      <CtaBand title="Start Your Wall Transformation" text="Get a free consultation and see what's possible.">
+        <Link to="/get-quote" className="btn btn--white">Get a Quote</Link>
+      </CtaBand>
     </main>
   );
 }
