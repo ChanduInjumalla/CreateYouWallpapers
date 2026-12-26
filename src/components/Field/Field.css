@@ -1,17 +1,17 @@
-.form { display: grid; gap: 1.125rem; }
-.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.125rem var(--gap); }
+.form { display: grid; gap: 1rem; }
+.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .form__note { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.5; }
 .form__note a { color: var(--color-link); text-decoration: underline; text-underline-offset: 0.2em; }
 
 .field { display: block; min-width: 0; }
-.field__label { display: block; margin-bottom: 0.375rem; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; }
+.field__label { display: block; margin-bottom: 0.375rem; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
 .field input, .field select, .field textarea {
   display: block;
   width: 100%;
-  min-height: 50px;
-  padding: 0.75rem 0.875rem;
-  border: 1px solid #B9C2BB;
-  border-radius: 0;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #B4C6BF;
+  border-radius: var(--radius-field);
   background-color: #fff;
   color: var(--color-ink);
 }
@@ -24,19 +24,19 @@
 .field textarea { min-height: 7.5rem; resize: vertical; }
 .field ::placeholder { color: #78847D; opacity: 1; }
 .field :is(input, select, textarea):hover { border-color: var(--color-muted); }
-.field :is(input, select, textarea):focus { border-color: var(--color-green); outline: 1px solid var(--color-green); outline-offset: 0; }
+.field :is(input, select, textarea):focus { border-color: var(--color-green); outline: 3px solid var(--color-apricot); outline-offset: 0; }
 .field--error :is(input, select, textarea) { border-color: var(--color-error); }
 .field__error { display: block; margin-top: 0.375rem; color: var(--color-error); font-size: var(--text-sm); }
 
 .checkbox { display: flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; cursor: pointer; }
 .checkbox input { width: 20px; height: 20px; accent-color: var(--color-green); }
 
-.form-panel { padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); background: var(--color-tint); }
-.form-panel > h2, .form-panel > h3 { font-family: var(--font-display); font-size: var(--title-md); line-height: 1.2; }
+.form-panel { padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem); border-radius: var(--radius-card); background: var(--card); }
+.form-panel > h2, .form-panel > h3 { font-family: var(--font-display); font-size: var(--title-md); font-weight: 400; line-height: 1.2; }
 .form-panel > p { margin-top: 0.5rem; }
 .form-panel > .form { margin-top: 1.5rem; }
 
-.form-success h3 { font-family: var(--font-display); font-size: var(--title-md); line-height: 1.2; }
+.form-success h3 { font-family: var(--font-display); font-size: var(--title-md); font-weight: 400; line-height: 1.2; }
 .form-success p { margin: 0.75rem 0 1.5rem; }
 .form-success .btn + .btn { margin-top: 0.75rem; }
 

@@ -1,10 +1,10 @@
 /* Modal, shared by the consultation pop-up and the category enquiry form */
-.modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgba(23, 35, 29, 0.55); animation: modal-fade 200ms ease; }
-.modal__card { position: relative; width: min(27.5rem, 100%); padding: clamp(1.5rem, 1rem + 2.5vw, 2.25rem); background: #fff; }
-.modal__close { position: absolute; top: 0.625rem; right: 0.625rem; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-ink); }
-.modal__close:hover { background: var(--color-tint); }
-.modal__title { padding-right: 2.5rem; font-size: 1.875rem; }
+.modal { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 1rem; overflow-y: auto; background: rgba(8, 32, 25, 0.72); animation: modal-fade 200ms ease; }
+.modal__card { position: relative; width: min(27.5rem, 100%); padding: clamp(1.375rem, 1rem + 2vw, 2rem); border-radius: 1.75rem; background: #fff; }
+.modal__close { position: absolute; top: 0.875rem; right: 0.875rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-tint); color: var(--color-ink); }
+.modal__close:hover { background: var(--color-apricot); }
+.modal__title { padding-right: 3.25rem; font-size: 1.75rem; }
 .modal__text { margin: 0.5rem 0 1.5rem; }
 .modal__card > .form { gap: 1rem; }
-.modal__card .form-success h3 { padding-right: 2.5rem; }
+.modal__card .form-success h3 { padding-right: 3.25rem; }
 @keyframes modal-fade { from { opacity: 0; } }
