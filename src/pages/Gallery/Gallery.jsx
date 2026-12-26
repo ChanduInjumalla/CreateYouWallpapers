@@ -43,7 +43,7 @@ export function GalleryPage() {
         imageAlt="Gallery Portfolio"
       />
 
-      <section className="section section--flush"><div className="container">
+      <section className="section"><div className="container">
         <div className="filters" role="group" aria-label="Filter photos">
           {galleryCategories.map(f => (
             <button
@@ -57,7 +57,7 @@ export function GalleryPage() {
             </button>
           ))}
         </div>
-        <div className="gallery-masonry">
+        <div className="gallery-wall">
           {filtered.map((item, idx) => (
             <button key={item.src} type="button" onClick={() => openLightbox(idx)}>
               <img src={item.src} alt={item.alt} loading="lazy" />
