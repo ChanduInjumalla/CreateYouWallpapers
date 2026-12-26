@@ -142,7 +142,7 @@ export default function CategoryPageTemplate({
     <main>
       {breadcrumbItems && <Breadcrumbs items={breadcrumbItems} />}
 
-      <section className="container cat-intro">
+      <section className="cat-intro"><div className="container">
         <div>
           <h1>{h1 || categoryName}</h1>
           <p className="cat-intro__count">Showing {resultCount}</p>
@@ -163,7 +163,7 @@ export default function CategoryPageTemplate({
             </>
           )}
         </div>
-      </section>
+      </div></section>
 
       {trendingDesigns.length > 0 && (
         <Trending
@@ -209,12 +209,12 @@ export default function CategoryPageTemplate({
         </div>
       </section>
 
-      <section className="cat-quote" aria-label="Request a quote">
-        <img
+      <section className="cat-quote" aria-label="Request a quote"><div className="cat-quote__inner">
+        <div className="cat-quote__image"><img
           src={largeVisual || '/gallery/luxury-marble-fluted-panel-living-room.jpeg'}
           alt={`${categoryName} interior room design`}
           loading="lazy"
-        />
+        /></div>
         <div className="cat-quote__body">
           {largeFormSubmitted ? (
             <FormSuccess title="Quote Request Received!">
@@ -275,7 +275,7 @@ export default function CategoryPageTemplate({
             </>
           )}
         </div>
-      </section>
+      </div></section>
 
       {faqs.length > 0 && (
         <FAQ
