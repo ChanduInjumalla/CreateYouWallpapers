@@ -48,7 +48,7 @@ export function RoomsHub() {
           <div className="section-header">
             <h2>Select a Room to Transform</h2>
           </div>
-          <div className="grid grid--3">
+          <div className="grid grid--lead grid--lead-two">
             {rooms.map((r) => (
               <CategoryCard key={r.id} {...r} />
             ))}
