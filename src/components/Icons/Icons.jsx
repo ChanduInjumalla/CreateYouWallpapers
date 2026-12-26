@@ -31,3 +31,5 @@ export const HeartIcon = ({ filled, ...p }) => (
     <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
   </Icon>
 );
+export const ArrowIcon = (p) => <Icon {...line} {...p}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>;
+export const QuoteIcon = (p) => <Icon {...line} {...p}><path d="M5 4h14v12H10l-5 4z" /><path d="M9 9h6M9 12h4" /></Icon>;
