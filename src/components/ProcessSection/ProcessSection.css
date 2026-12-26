@@ -1,10 +1,19 @@
-.process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem var(--gap); }
-.process li { padding-top: 1.25rem; border-top: 1px solid var(--color-ink); }
-.process__number { display: block; margin-bottom: 1.25rem; color: var(--color-link); font-family: var(--font-display); font-size: 2.5rem; line-height: 1; }
-.process p { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.55; }
+.process { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.process li { display: flex; flex-direction: column; min-height: 17rem; padding: clamp(1.125rem, 1.6vw, 1.75rem); border-radius: var(--radius-card); background: var(--card); }
+.process__number { display: grid; place-items: center; width: 3.25rem; height: 3.75rem; margin-bottom: auto; border-radius: 1.625rem 1.625rem 0.625rem 0.625rem; background: var(--color-green); color: var(--color-apricot); font-weight: 700; letter-spacing: -0.02em; font-size: 1.5rem; line-height: 1; }
+.process h3 { margin-top: 1.5rem; font-size: 1.125rem; }
+.process p { margin-top: 0.375rem; font-size: 0.9375rem; line-height: 1.5; }
+.process li:last-child { background: var(--color-apricot); }
+.process li:last-child p { color: #2B3F37; }
 
-@media (max-width: 960px) {
-  .process { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .process li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 1.125rem 0; border-top-color: var(--color-line); }
-  .process__number { grid-row: span 2; margin: 0; font-size: 2rem; }
+@media (max-width: 1100px) {
+  .process { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .process li { grid-column: span 2; min-height: 14rem; }
+  .process li:nth-child(n + 4) { grid-column: span 3; min-height: 12rem; }
+}
+@media (max-width: 680px) {
+  .process { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+  .process li, .process li:nth-child(n + 4) { display: grid; grid-column: auto; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 1rem; min-height: 0; padding: 1rem; }
+  .process__number { grid-row: span 2; margin: 0; }
+  .process h3 { margin: 0; }
 }
