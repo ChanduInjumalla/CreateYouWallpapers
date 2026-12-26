@@ -1,17 +1,16 @@
 import { useSEO } from '../../utils/seo';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
 import { BUSINESS } from '../../data/business';
-import '../Wallpapers/Wallpapers.css';
 import './Legal.css';
 
 export function PrivacyPolicy() {
-  useSEO({ title: 'Privacy Policy | CreateYouWallpapers', description: 'Privacy policy for CreateYouWallpapers website — how we handle your data.' });
+  useSEO({ title: 'Privacy Policy | CreateYouWallpapers', description: 'Privacy policy for CreateYouWallpapers website: how we handle your data.' });
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Privacy Policy' }]} />
-      <section className="section"><div className="container container--narrow legal-page">
+      <section className="container"><div className="legal">
         <h1>Privacy Policy</h1>
-        <p className="legal-date">Effective Date: October 2026</p>
+        <p className="legal__date">Effective Date: October 2026</p>
         <h2>Introduction</h2>
         <p>{BUSINESS.name} ("we", "our", "us") is committed to protecting the privacy of visitors to our website. This policy explains how we collect, use, and protect your information.</p>
         <h2>Information We Collect</h2>
@@ -36,11 +35,11 @@ export function PrivacyPolicy() {
 export function TermsAndConditions() {
   useSEO({ title: 'Terms and Conditions | CreateYouWallpapers', description: 'Terms and conditions for using the CreateYouWallpapers website.' });
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Terms & Conditions' }]} />
-      <section className="section"><div className="container container--narrow legal-page">
+      <section className="container"><div className="legal">
         <h1>Terms and Conditions</h1>
-        <p className="legal-date">Effective Date: October 2026</p>
+        <p className="legal__date">Effective Date: October 2026</p>
         <h2>Website Use</h2>
         <p>By using this website, you agree to these terms. The content on this website is provided for informational purposes and to facilitate enquiries about our wallpaper, wall panel, and interior surface services.</p>
         <h2>Enquiry Information</h2>
@@ -59,11 +58,11 @@ export function TermsAndConditions() {
 export function RefundCancellation() {
   useSEO({ title: 'Refund and Cancellation Policy | CreateYouWallpapers', description: 'Refund and cancellation policy for CreateYouWallpapers services.' });
   return (
-    <main className="page-top">
+    <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Refund & Cancellation' }]} />
-      <section className="section"><div className="container container--narrow legal-page">
+      <section className="container"><div className="legal">
         <h1>Refund and Cancellation Policy</h1>
-        <p className="legal-date">Effective Date: October 2026</p>
+        <p className="legal__date">Effective Date: October 2026</p>
         <h2>Overview</h2>
         <p>This policy applies to wallpaper, wall panel, and installation services provided by {BUSINESS.name}.</p>
         <h2>Cancellations</h2>
