@@ -1,13 +1,18 @@
-.how { padding-bottom: var(--section); }
-.how__step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.75rem clamp(2rem, 6vw, 6.5rem); align-items: center; padding-block: clamp(2rem, 4vw, 4rem); border-top: 1px solid var(--color-line); }
-.how__step > img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--color-line); }
-.how__number { color: var(--color-link); font-family: var(--font-display); font-size: 3rem; line-height: 1; }
-.how h2 { max-width: 18em; margin-top: 0.75rem; font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.625rem); }
-.how__tagline { margin: 0.875rem 0; color: var(--color-ink); font-size: var(--text-lg); font-weight: 500; }
-.how p { max-width: 40rem; }
-.how .check-list { margin-top: 1.5rem; }
+.how { display: grid; gap: var(--inset); padding-block: var(--section); }
+.how__step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; padding: clamp(0.625rem, 1.6vw, 1.5rem); border-radius: var(--radius-panel); background: var(--color-tint); }
+.how__step:nth-child(even) .how__image { order: 1; }
+.how__step:nth-child(even) .how__body { padding-inline: clamp(0.5rem, 3vw, 3rem) 0; }
+.how__image { container-type: inline-size; }
+.how__image img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50cqw 50cqw var(--radius-card) var(--radius-card); background: var(--color-line); }
+.how__body { padding: 0 clamp(0.5rem, 2vw, 2rem) 0 0; }
+.how__number { display: grid; place-items: center; width: 3.75rem; height: 4.25rem; border-radius: 1.875rem 1.875rem 0.75rem 0.75rem; background: var(--color-green); color: var(--color-apricot); font-weight: 700; letter-spacing: -0.02em; font-size: 1.75rem; line-height: 1; }
+.how h2 { margin-top: 1.25rem; font-size: clamp(1.625rem, 1.25rem + 1.5vw, 2.375rem); }
+.how__tagline { margin: 0.875rem 0; color: var(--color-ink); font-size: var(--text-lg); font-weight: 600; }
+.how .check-list { margin-top: 1.375rem; }
 
 @media (max-width: 760px) {
-  .how__step { grid-template-columns: minmax(0, 1fr); }
-  .how__step > img { aspect-ratio: 5 / 4; }
+  .how__step { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .how__step:nth-child(even) .how__image { order: 0; }
+  .how__image img { aspect-ratio: 5 / 4; border-radius: var(--radius-card); }
+  .how__body, .how__step:nth-child(even) .how__body { padding: 0 0.625rem 0.875rem; }
 }

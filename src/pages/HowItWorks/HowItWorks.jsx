@@ -80,8 +80,8 @@ export default function HowItWorks() {
       <ol className="container how">
         {steps.map((s) => (
           <li key={s.num} className="how__step">
-            <img src={s.image} alt="" loading="lazy" />
-            <div>
+            <div className="how__image"><img src={s.image} alt="" loading="lazy" /></div>
+            <div className="how__body">
               <span className="how__number">{s.num}</span>
               <h2>{s.title}</h2>
               <p className="how__tagline">{s.tagline}</p>
