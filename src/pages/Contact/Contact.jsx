@@ -19,7 +19,7 @@ export default function Contact() {
   return (
     <main>
       <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Contact' }]} />
-      <section className="container contact">
+      <section className="section section--tint contact-panel"><div className="container contact">
         <div>
           <h1>Contact CreateYouWallpapers</h1>
           <p className="contact__intro">We'd love to hear about your wall project. Reach out through any of the channels below.</p>
@@ -61,7 +61,7 @@ export default function Contact() {
             </>
           )}
         </div>
-      </section>
+      </div></section>
     </main>
   );
 }
