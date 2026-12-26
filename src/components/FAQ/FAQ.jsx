@@ -1,15 +1,10 @@
-import { useState } from 'react';
 import './FAQ.css';
 
-export default function FAQ({ items, title = 'Frequently Asked Questions' }) {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggle = (i) => setOpenIndex(prev => prev === i ? null : i);
-
+export default function FAQ({ items, title = 'Frequently Asked Questions', text, tint = true }) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map(item => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },
@@ -17,24 +12,19 @@ export default function FAQ({ items, title = 'Frequently Asked Questions' }) {
   };
 
   return (
-    <section className="faq-section">
+    <section className={`section ${tint ? 'section--tint' : ''}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <div className="container">
-        <div className="section-header">
-          <span className="section-eyebrow">FAQ</span>
+      <div className="container faq">
+        <div>
           <h2>{title}</h2>
+          {text && <p>{text}</p>}
         </div>
-        <div className="faq-list">
-          {items.map((item, i) => (
-            <div key={i} className={`faq-item ${openIndex === i ? 'faq-item--open' : ''}`}>
-              <button className="faq-item__q" onClick={() => toggle(i)} aria-expanded={openIndex === i}>
-                <span>{item.q}</span>
-                <span className="faq-item__icon">{openIndex === i ? '−' : '+'}</span>
-              </button>
-              <div className="faq-item__a" role="region">
-                <p>{item.a}</p>
-              </div>
-            </div>
+        <div className="faq__list">
+          {items.map((item) => (
+            <details key={item.q} name="faq">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
           ))}
         </div>
       </div>
