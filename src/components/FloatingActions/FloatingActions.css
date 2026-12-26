@@ -1,5 +1,12 @@
-.floating-actions { position: fixed; right: clamp(0.75rem, 2vw, 1.5rem); bottom: clamp(0.75rem, 2vw, 1.5rem); z-index: 90; display: grid; box-shadow: 0 8px 24px -8px rgba(23, 35, 29, 0.45); }
-.floating-actions a { display: grid; place-items: center; width: 52px; height: 52px; background: #fff; color: var(--color-green); }
-.floating-actions a:hover { background: var(--color-tint); }
-.floating-actions .floating-actions__whatsapp { background: #17854A; color: #fff; }
-.floating-actions .floating-actions__whatsapp:hover { background: #116A3A; }
+.floating-actions { display: none; }
+
+@media (max-width: 1180px) {
+  .floating-actions { position: fixed; inset: auto 0 0; z-index: 90; display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; gap: 0.5rem; padding: 0.5rem var(--pad) calc(0.5rem + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -8px 24px -14px rgba(16, 38, 31, 0.45); }
+  .floating-actions a { display: flex; align-items: center; justify-content: center; gap: 0.5rem; height: 50px; border-radius: 99px; background: var(--color-tint); color: var(--color-green); font-size: 0.875rem; font-weight: 600; }
+  .floating-actions .floating-actions__whatsapp { background: #17854A; color: #fff; }
+  .floating-actions .floating-actions__quote { background: var(--color-green); color: #fff; }
+}
+@media (max-width: 480px) {
+  .floating-actions { padding-inline: 0.75rem; gap: 0.375rem; }
+  .floating-actions a { gap: 0.375rem; font-size: 0.8125rem; }
+}
