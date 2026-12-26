@@ -1,12 +1,29 @@
 import { useState } from 'react';
 import { useSEO } from '../../utils/seo';
 import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs';
+import Field, { FormSuccess } from '../../components/Field/Field';
+import { CheckIcon } from '../../components/Icons/Icons';
+import PageIntro from '../../components/PageIntro/PageIntro';
 import { getWhatsAppLink } from '../../data/business';
 import './Partner.css';
 
+const PERKS = [
+  { title: 'Exclusive Trade Pricing', text: 'Attractive tiered B2B pricing and recurring project margins on all wallpaper rolls, custom murals, and 3D architectural panels.' },
+  { title: 'Free Sample Box & Catalogs', text: 'Receive a complimentary luxury hardbound swatch box delivered to your studio with real textures, vinyls, and fluted louver finishes.' },
+  { title: 'Priority Execution Slots', text: 'Guaranteed 24 to 48 hour installation slots with our most experienced in-house technicians, ensuring seamless handovers to your clients.' },
+  { title: '3D CAD & Texture Library', text: 'Instant access to high-resolution seamless texture maps and SketchUp/3ds Max materials to incorporate directly into your client presentations.' },
+];
+
+const SUPPORT = [
+  'Dedicated Key Account Manager for rapid quotations',
+  'Custom digital 3D proofing for bespoke murals',
+  'Free site visits with laser measurements on your behalf',
+  '10-Year anti-termite and moisture warranty backstop',
+];
+
 export default function Partner() {
   useSEO({
-    title: 'Become a Channel Partner — Architects & Interior Designers | CreateYouWallpapers',
+    title: 'Become a Channel Partner: Architects & Interior Designers | CreateYouWallpapers',
     description: 'Partner program for Hyderabad architects, interior designers, and luxury builders. Exclusive trade pricing, sample boxes, 3D render files, and priority installation.',
   });
 
@@ -26,152 +43,90 @@ export default function Partner() {
     setSubmitted(true);
   };
 
+  const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
+
   return (
-    <main className="partner-page">
-      <div className="container">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', path: '/' },
-            { label: 'Become a Partner', path: '/partner' },
-          ]}
-        />
+    <main>
+      <Breadcrumbs items={[{ label: 'Home', url: '/' }, { label: 'Become a Partner' }]} />
 
-        <div className="partner-hero">
-          <span className="partner-hero__badge">Trade Partnership Program</span>
-          <h1 className="partner-hero__title">Partner with CreateYou Wallpapers</h1>
-          <p className="partner-hero__sub">
-            Designed for Architects, Interior Designers, and General Contractors across Hyderabad. Enjoy wholesale trade margins, complimentary designer swatch kits, and dedicated master installation crews.
-          </p>
+      <PageIntro
+        title="Partner with CreateYou Wallpapers"
+        desc="Designed for Architects, Interior Designers, and General Contractors across Hyderabad. Enjoy wholesale trade margins, complimentary designer swatch kits, and dedicated master installation crews."
+        image="/gallery/fluted-panels-closeup-colors.jpeg"
+        imageAlt="Fluted panel finishes in wood, marble and solid colours"
+      />
+
+      <section className="section section--tint">
+        <div className="container columns">
+          {PERKS.map((perk) => (
+            <div key={perk.title} className="column">
+              <h2>{perk.title}</h2>
+              <p>{perk.text}</p>
+            </div>
+          ))}
         </div>
+      </section>
 
-        {/* Benefits Grid */}
-        <div className="partner-perks-grid">
-          <div className="partner-perk-card">
-            <span className="partner-perk-icon">💎</span>
-            <h3>Exclusive Trade Pricing</h3>
-            <p>Attractive tiered B2B pricing and recurring project margins on all wallpaper rolls, custom murals, and 3D architectural panels.</p>
-          </div>
-
-          <div className="partner-perk-card">
-            <span className="partner-perk-icon">📦</span>
-            <h3>Free Sample Box &amp; Catalogs</h3>
-            <p>Receive a complimentary luxury hardbound swatch box delivered to your studio with real textures, vinyls, and fluted louver finishes.</p>
-          </div>
-
-          <div className="partner-perk-card">
-            <span className="partner-perk-icon">⚡</span>
-            <h3>Priority Execution Slots</h3>
-            <p>Guaranteed 24–48 hour installation slots with our most experienced in-house technicians, ensuring seamless handovers to your clients.</p>
-          </div>
-
-          <div className="partner-perk-card">
-            <span className="partner-perk-icon">📐</span>
-            <h3>3D CAD &amp; Texture Library</h3>
-            <p>Instant access to high-resolution seamless texture maps and SketchUp/3ds Max materials to incorporate directly into your client presentations.</p>
-          </div>
-        </div>
-
-        {/* Split registration */}
-        <div className="partner-split">
-          <div className="partner-split-info">
+      <section className="section">
+        <div className="container split">
+          <div className="split__body">
             <h2>Join 150+ Top Hyderabad Design Studios</h2>
-            <p>
-              From luxury villas in Jubilee Hills to modern high-rises in Gachibowli, top interior design firms rely on CreateYouWallpapers for impeccable execution and zero hassle.
+            <p className="partner-text">
+              From luxury villas in Jubilee Hills to modern high-rises in Gachibowli, top interior design firms rely
+              on CreateYouWallpapers for impeccable execution and zero hassle.
             </p>
-            <ul className="partner-check-list">
-              <li>✓ Dedicated Key Account Manager for rapid quotations</li>
-              <li>✓ Custom digital 3D proofing for bespoke murals</li>
-              <li>✓ Free site visits with laser measurements on your behalf</li>
-              <li>✓ 10-Year anti-termite and moisture warranty backstop</li>
+            <ul className="check-list">
+              {SUPPORT.map((item) => <li key={item}><CheckIcon size={18} /> {item}</li>)}
             </ul>
           </div>
 
-          {/* Form */}
-          <div className="partner-form-card">
-            <h3>Register as a Channel Partner</h3>
-            <p>Tell us about your studio to receive your free sample kit and trade price sheet.</p>
-
-            {!submitted ? (
-              <form onSubmit={handleSubmit} className="partner-form">
-                <div className="partner-field">
-                  <label>Your Name *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Ar. Priya Sharma"
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  />
-                </div>
-
-                <div className="partner-field">
-                  <label>Firm / Studio Name</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Studio Vista Interiors"
-                    value={form.firm}
-                    onChange={(e) => setForm({ ...form, firm: e.target.value })}
-                  />
-                </div>
-
-                <div className="partner-grid-row">
-                  <div className="partner-field">
-                    <label>Professional Role</label>
-                    <select
-                      value={form.role}
-                      onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    >
-                      <option value="Interior Designer">Interior Designer</option>
-                      <option value="Architect">Architect</option>
-                      <option value="Builder/Developer">Builder / Developer</option>
-                      <option value="Contractor">Contractor / Project Manager</option>
-                    </select>
-                  </div>
-
-                  <div className="partner-field">
-                    <label>Phone Number *</label>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="10-digit number"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    />
-                  </div>
-                </div>
-
-                <div className="partner-field">
-                  <label>Email Address</label>
-                  <input
-                    type="email"
-                    placeholder="contact@studio.com"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  />
-                </div>
-
-                <button type="submit" className="btn btn--primary partner-submit-btn">
-                  Join Trade Program &amp; Get Sample Box
-                </button>
-              </form>
-            ) : (
-              <div className="partner-success">
-                <h4>✓ Trade Application Received!</h4>
+          <div className="form-panel">
+            {submitted ? (
+              <FormSuccess title="Trade Application Received!">
                 <p>Welcome, {form.name}. Our Designer Relations head will contact you and dispatch your complimentary sample box.</p>
                 <a
                   href={getWhatsAppLink(`Hi CreateYouWallpapers, I registered as a Trade Partner (${form.role}). Firm: ${form.firm || 'Independent'}, Name: ${form.name}. Please connect and share the trade price list.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--secondary"
-                  style={{ width: '100%', justifyContent: 'center' }}
+                  className="btn btn--primary btn--full"
                 >
                   Direct WhatsApp Connect
                 </a>
-              </div>
+              </FormSuccess>
+            ) : (
+              <>
+                <h3>Register as a Channel Partner</h3>
+                <p>Tell us about your studio to receive your free sample kit and trade price sheet.</p>
+                <form onSubmit={handleSubmit} className="form">
+                  <Field label="Your name *">
+                    <input type="text" autoComplete="name" required value={form.name} onChange={set('name')} />
+                  </Field>
+                  <Field label="Firm / studio name">
+                    <input type="text" autoComplete="organization" value={form.firm} onChange={set('firm')} />
+                  </Field>
+                  <div className="form__row">
+                    <Field label="Professional role">
+                      <select value={form.role} onChange={set('role')}>
+                        <option value="Interior Designer">Interior Designer</option>
+                        <option value="Architect">Architect</option>
+                        <option value="Builder/Developer">Builder / Developer</option>
+                        <option value="Contractor">Contractor / Project Manager</option>
+                      </select>
+                    </Field>
+                    <Field label="Phone number *">
+                      <input type="tel" autoComplete="tel" required placeholder="10-digit number" value={form.phone} onChange={set('phone')} />
+                    </Field>
+                  </div>
+                  <Field label="Email address">
+                    <input type="email" autoComplete="email" value={form.email} onChange={set('email')} />
+                  </Field>
+                  <button type="submit" className="btn btn--primary btn--full">Join Trade Program &amp; Get Sample Box</button>
+                </form>
+              </>
             )}
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
