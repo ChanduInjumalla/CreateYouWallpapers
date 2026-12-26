@@ -1,0 +1,11 @@
+.trending { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem var(--gap); }
+.trending__item { display: flex; flex-direction: column; align-items: flex-start; }
+.trending__item img { aspect-ratio: 1; }
+.trending__item .trending__tag { margin-top: 1rem; color: var(--color-link); font-size: var(--text-sm); font-weight: 600; }
+.trending__item .trending__tag + h3 { margin-top: 0.25rem; font-size: 1.25rem; }
+.trending__item .text-link { margin-top: auto; padding-top: 0.875rem; }
+
+@media (max-width: 760px) {
+  .trending { display: flex; gap: 0.875rem; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); }
+  .trending__item { flex: 0 0 78%; scroll-snap-align: start; }
+}
