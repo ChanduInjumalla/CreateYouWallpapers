@@ -12,12 +12,12 @@
 .topbar__consult { font-weight: 600; }
 .topbar :focus-visible { outline-color: #fff; }
 
-.mainbar { position: relative; background: #fff; border-bottom: 1px solid var(--color-line); }
+.mainbar { position: relative; background: #fff; }
 .mainbar__inner { display: flex; align-items: center; gap: 2rem; height: var(--header-main); }
 
 .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--color-ink); }
 .brand img { width: 62px; height: 40px; object-fit: contain; }
-.brand__name { font-family: var(--font-title); font-size: 1.25rem; line-height: 1.1; white-space: nowrap; }
+.brand__name { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.1; white-space: nowrap; }
 .brand__name span { display: block; }
 
 .nav { margin-inline: auto; }
@@ -25,26 +25,26 @@
 .nav > ul > li { display: flex; align-items: center; height: var(--header-main); }
 .nav__item { position: relative; }
 .nav__link { position: relative; display: flex; align-items: center; gap: 0.375rem; height: 100%; color: var(--color-ink); font-size: 0.9375rem; font-weight: 500; white-space: nowrap; }
-.nav__link::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--color-green); transform: scaleX(0); }
+.nav__link::after { content: ''; position: absolute; inset: auto 0 1.125rem; height: 3px; border-radius: 3px; background: var(--color-apricot-hover); transform: scaleX(0); transition: transform 200ms ease; }
 .nav__link:hover { color: var(--color-link); }
-.nav__link.is-active::after { transform: none; }
+.nav__link:hover::after, .nav__link.is-active::after { transform: none; }
 .nav__toggle { display: grid; place-items: center; width: 24px; height: 44px; color: var(--color-ink); }
 
 .mainbar__actions { display: flex; align-items: center; gap: 0.25rem; }
 .mainbar__actions .btn { margin-left: 0.625rem; }
-.mainbar__icon { display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-green); }
+.mainbar__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--color-green); }
 .mainbar__icon:hover { background: var(--color-tint); }
-.mainbar__toggle { display: none; place-items: center; width: 48px; height: 48px; margin-right: -0.75rem; color: var(--color-ink); }
-.mainbar__bars { width: 24px; height: 9px; border-block: 2px solid currentColor; }
+.mainbar__toggle { display: none; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--color-tint); color: var(--color-ink); }
+.mainbar__bars { width: 22px; height: 10px; border-block: 2px solid currentColor; }
 
 /* Drop-down menus */
-.menu { position: absolute; top: 100%; left: -1.5rem; z-index: 10; display: flex; gap: 2.75rem; width: max-content; padding: 1.75rem 2rem 2rem; background: #fff; border: 1px solid var(--color-line); border-top: 0; color: var(--color-text); font-size: 0.9375rem; box-shadow: 0 18px 40px -20px rgba(23, 35, 29, 0.3); }
+.menu { position: absolute; top: 100%; left: -1.5rem; z-index: 10; display: flex; gap: 2.75rem; width: max-content; padding: 1.75rem 2rem 2rem; background: #fff; border-radius: var(--radius-card); color: var(--color-text); font-size: 0.9375rem; box-shadow: 0 24px 60px -20px rgba(16, 38, 31, 0.4); }
 .menu--services, .menu--panels { left: 50%; translate: -50%; }
-.menu__heading { margin-bottom: 0.625rem; color: var(--color-ink); font-family: var(--font-title); font-size: 1.0625rem; }
+.menu__heading { margin-bottom: 0.625rem; color: var(--color-ink); font-family: var(--font-display); font-size: 1.125rem; }
 .menu__column a, .menu--calculators a { display: block; padding: 0.3125rem 0; line-height: 1.5; }
 .menu__column a:hover, .menu--calculators a:hover { color: var(--color-link); text-decoration: underline; text-underline-offset: 0.25em; }
 .menu__column--wide ul { columns: 2; column-gap: 2.25rem; }
-.menu__feature { width: 15rem; padding-left: 2.25rem; border-left: 1px solid var(--color-line); }
+.menu__feature { width: 15.5rem; margin: -0.625rem -0.875rem -0.875rem 0; padding: 1.25rem; border-radius: var(--radius-image); background: var(--color-apricot); color: var(--color-ink); }
 .menu__feature .btn { margin-top: 1rem; }
 .menu--calculators { gap: 0; padding: 1rem 1.5rem; }
 .menu--offerings { left: -7.5rem; }
@@ -52,16 +52,17 @@
 .menu__cards { width: 19rem; }
 .menu__cards a { display: flex; align-items: center; gap: 0.875rem; }
 .menu__cards a:hover { text-decoration: none; }
-.menu__cards img { width: 60px; height: 60px; object-fit: cover; }
+.menu__cards img { width: 60px; height: 60px; border-radius: 30px 30px 10px 10px; object-fit: cover; }
 .menu__cards span { font-size: var(--text-sm); line-height: 1.4; }
 .menu__cards strong { display: block; color: var(--color-ink); font-size: 0.9375rem; font-weight: 600; }
 
 /* Phone and tablet */
-.drawer { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header-main)); padding: 0.5rem var(--pad) 2.5rem; overflow-y: auto; background: #fff; }
-.drawer__link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; border-bottom: 1px solid var(--color-line); color: var(--color-ink); font-family: var(--font-title); font-size: 1.125rem; text-align: left; }
+.drawer { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header-main)); padding: 0 var(--pad) 2.5rem; overflow-y: auto; background: #fff; }
+.drawer__link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 54px; margin-top: 0.5rem; padding: 0 1.125rem; border-radius: var(--radius-field); background: var(--color-tint); color: var(--color-ink); font-size: 1.0625rem; font-weight: 600; text-align: left; }
 .drawer__link svg { transition: rotate 200ms ease; }
+.drawer__link[aria-expanded='true'] { background: var(--color-green); color: #fff; }
 .drawer__link[aria-expanded='true'] svg { rotate: 180deg; }
-.drawer__sub { padding: 0.5rem 0 0.75rem; border-bottom: 1px solid var(--color-line); }
+.drawer__sub { padding: 0.375rem 1.125rem 0.5rem; }
 .drawer__sub a { display: flex; align-items: center; min-height: 44px; }
 .drawer__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; }
 .drawer__actions .btn--full { grid-column: 1 / -1; }
