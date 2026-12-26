@@ -1,2 +1,2 @@
-.column h2 { font-family: var(--font-title); font-size: 1.1875rem; line-height: 1.35; }
-.partner-text { margin: 1.25rem 0 1.75rem; }
+.column h2 { font-family: var(--font-body); font-size: 1.125rem; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
+.partner-text { margin: 1rem 0 1.5rem; }
