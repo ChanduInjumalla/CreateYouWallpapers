@@ -63,32 +63,36 @@ export default function Hero({ onOpenConsultation }) {
       onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
       onTouchEnd={onTouchEnd}
     >
-      <div className="hero__images">
-        {SLIDES.map((s, i) => (
-          <img
-            key={s.image}
-            src={s.image}
-            alt={s.alt}
-            className={i === current ? 'is-active' : ''}
-            aria-hidden={i !== current}
-            fetchPriority={i === 0 ? 'high' : 'low'}
-          />
-        ))}
-      </div>
-
-      <div className="hero__panel">
-        <h1 className="hero__title">{slide.title}</h1>
-        <div className="hero__row">
-          {slide.consult ? (
-            <button type="button" className="btn btn--primary" onClick={onOpenConsultation}>{slide.ctaText}</button>
-          ) : (
-            <Link to={slide.ctaUrl} className="btn btn--primary">{slide.ctaText}</Link>
-          )}
-          <div className="hero__controls">
-            <button type="button" onClick={() => move(-1)} aria-label="Previous slide"><PrevIcon /></button>
-            <span aria-hidden="true">{current + 1} / {SLIDES.length}</span>
-            <button type="button" onClick={() => move(1)} aria-label="Next slide"><NextIcon /></button>
+      <div className="container hero__inner">
+        <div className="hero__text">
+          <h1 className="hero__title">{slide.title}</h1>
+          <div className="hero__row">
+            {slide.consult ? (
+              <button type="button" className="btn btn--white" onClick={onOpenConsultation}>{slide.ctaText}</button>
+            ) : (
+              <Link to={slide.ctaUrl} className="btn btn--white">{slide.ctaText}</Link>
+            )}
+            <div className="hero__controls">
+              <button type="button" onClick={() => move(-1)} aria-label="Previous slide"><PrevIcon /></button>
+              <span aria-hidden="true">{current + 1} / {SLIDES.length}</span>
+              <button type="button" onClick={() => move(1)} aria-label="Next slide"><NextIcon /></button>
+            </div>
           </div>
+        </div>
+
+        <div className="hero__windows">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.image}
+              type="button"
+              className={`hero__window ${i === current ? 'is-active' : ''}`}
+              onClick={() => setCurrent(i)}
+              aria-label={`Show slide ${i + 1}: ${s.title}`}
+              aria-current={i === current}
+            >
+              <span><img src={s.image} alt={s.alt} fetchPriority={i === 0 ? 'high' : 'low'} /></span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
