@@ -14,13 +14,15 @@ export default function Trending({ title, subtitle, items, onSelect, cta = 'Expl
           {items.map((item) => (
             <article key={item.title} className="picture trending__item">
               <img src={item.image} alt={item.title} loading="lazy" />
-              {item.tag && <p className="trending__tag">{item.tag}</p>}
-              <h3>{item.title}</h3>
-              <p>{item.subtitle}</p>
-              <p className="picture__meta">{item.spec}</p>
-              {item.to
-                ? <Link to={item.to} className="text-link">{cta}</Link>
-                : <button type="button" className="text-link" onClick={() => onSelect(item)}>{cta}</button>}
+              <div className="trending__body">
+                {item.tag && <p className="trending__tag">{item.tag}</p>}
+                <h3>{item.title}</h3>
+                <p>{item.subtitle}</p>
+                <p className="picture__meta">{item.spec}</p>
+                {item.to
+                  ? <Link to={item.to} className="text-link">{cta}</Link>
+                  : <button type="button" className="text-link" onClick={() => onSelect(item)}>{cta}</button>}
+              </div>
             </article>
           ))}
         </div>
