@@ -176,14 +176,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--tint">
+      <section className="section section--flush">
         <div className="container">
           <div className="section-header">
             <h2>Designed for Every Room</h2>
             <p>See how wallpapers and wall panels transform living rooms, bedrooms, kitchens, and more.</p>
           </div>
           <div className="grid grid--4">
-            {rooms.slice(0, 8).map((r) => <CategoryCard key={r.id} {...r} />)}
+            {rooms.slice(0, 8).map((r) => <CategoryCard key={r.id} {...r} arch />)}
           </div>
           <div className="section-more">
             <Link to="/rooms" className="btn btn--secondary">Browse Room Ideas</Link>
@@ -199,7 +199,7 @@ export default function Home() {
           </div>
           <div className="home-gallery">
             {TRANSFORMATIONS.map((item) => (
-              <GalleryCard key={item.src} {...item} aspect="1" />
+              <GalleryCard key={item.src} {...item} aspect="auto" />
             ))}
           </div>
           <div className="section-more">
@@ -219,7 +219,7 @@ export default function Home() {
         <a href={getPhoneLink()} className="btn btn--ghost">Call Now</a>
       </CtaBand>
 
-      <section className="section" id="home-contact">
+      <section className="section section--tint" id="home-contact">
         <div className="container split">
           <div>
             <h2>Tell Us About Your Wall</h2>
@@ -235,7 +235,7 @@ export default function Home() {
         </div>
       </section>
 
-      <FAQ items={faqs.slice(0, 6)} title="Common Questions" />
+      <FAQ items={faqs.slice(0, 6)} title="Common Questions" tint={false} />
     </main>
   );
 }
