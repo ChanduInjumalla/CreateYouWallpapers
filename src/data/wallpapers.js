@@ -14,7 +14,7 @@ export const wallpaperCategories = [
     suitableRooms: ['Living Room', 'Bedroom', 'Dining Room', 'Foyer'],
     designPairings: ['Solid neutral walls', 'Wooden furniture', 'Soft lighting'],
     placeholderBg: 'warm',
-    image: '/gallery/gold-leaf-pattern-wallpaper.jpeg',
+    image: '/gallery/peacock-wallpaper-vintage.jpeg',
     relatedCategories: ['tropical', 'natural', 'custom'],
   },
   {
@@ -46,7 +46,7 @@ export const wallpaperCategories = [
     suitableRooms: ['Living Room', 'TV Wall', 'Foyer', 'Bathroom Accent'],
     designPairings: ['Gold accents', 'Glossy surfaces', 'Neutral palettes'],
     placeholderBg: 'marble',
-    image: '/gallery/luxury-marble-fluted-panel-living-room.jpeg',
+    image: '/gallery/marble-fluted-hallway-design.jpeg',
     relatedCategories: ['metallic', '3d', 'custom'],
   },
   {
@@ -62,7 +62,7 @@ export const wallpaperCategories = [
     suitableRooms: ['Bedroom', 'Dining Room', 'Kids Room', 'Foyer'],
     designPairings: ['Rattan furniture', 'Indoor plants', 'Natural textures'],
     placeholderBg: 'green',
-    image: '/gallery/tropical-leaf-wallpaper-green.jpeg',
+    image: '/gallery/tropical-palace-wallpaper-mural.jpeg',
     relatedCategories: ['floral', 'natural', 'custom'],
   },
   {
@@ -142,7 +142,7 @@ export const wallpaperCategories = [
     suitableRooms: ['Living Room', 'Bedroom', 'Dining Room', 'Foyer'],
     designPairings: ['Linen upholstery', 'Wooden accents', 'Earth tones'],
     placeholderBg: 'warm',
-    image: '/gallery/3d-panel-textures-stone-display.jpeg',
+    image: '/gallery/gold-leaf-pattern-wallpaper.jpeg',
     relatedCategories: ['natural', 'wood-effect', 'floral'],
   },
   {
@@ -158,7 +158,7 @@ export const wallpaperCategories = [
     suitableRooms: ['Bedroom', 'Pooja Room', 'Home Office', 'Living Room'],
     designPairings: ['Earthy palette', 'Indoor greenery', 'Soft textiles'],
     placeholderBg: 'green',
-    image: '/gallery/peacock-wallpaper-design-warm.jpeg',
+    image: '/gallery/tropical-leaf-wallpaper-green.jpeg',
     relatedCategories: ['grasscloth', 'wood-effect', 'tropical'],
   },
   {
@@ -169,12 +169,12 @@ export const wallpaperCategories = [
     h1: 'Custom Wallpaper for Homes and Interiors',
     seoTitle: 'Custom Wallpaper in Hyderabad | CreateYouWallpapers',
     metaDescription: 'Design your own custom wallpaper with any image, pattern, or colour scheme. Made to measure by CreateYouWallpapers Hyderabad.',
-    shortDescription: 'Your vision, your design — custom wallpaper created to your specification.',
-    description: 'Customised wallpaper lets you bring any design vision to your walls — from personal photographs and brand graphics to unique artistic patterns. CreateYouWallpapers works with you to turn your idea into a perfectly sized, professionally installed wall covering.',
+    shortDescription: 'Your vision, your design: custom wallpaper created to your specification.',
+    description: 'Customised wallpaper lets you bring any design vision to your walls, from personal photographs and brand graphics to unique artistic patterns. CreateYouWallpapers works with you to turn your idea into a perfectly sized, professionally installed wall covering.',
     suitableRooms: ['Any Room', 'Commercial', 'Feature Walls', 'Kids Room'],
     designPairings: ['Any interior style', 'Brand environments', 'Personalised spaces'],
     placeholderBg: 'warm',
-    image: '/gallery/tropical-palace-wallpaper-mural.jpeg',
+    image: '/gallery/3d-floral-wallpaper-blue.jpeg',
     relatedCategories: ['abstract', 'floral', 'tropical'],
   },
 ];
