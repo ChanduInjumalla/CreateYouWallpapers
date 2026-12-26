@@ -62,7 +62,7 @@ export default function GetQuote() {
 
       <section className="section section--tint"><div className="container split">
         <h2>Tell Us About Your Project</h2>
-        <form onSubmit={handleSubmit} noValidate className="form">
+        <div className="form-panel"><form onSubmit={handleSubmit} noValidate className="form">
           <Field label="Your name *" error={errors.name}><input type="text" value={form.name} onChange={u('name')} /></Field>
           <Field label="Phone / WhatsApp *" error={errors.phone}><input type="tel" value={form.phone} onChange={u('phone')} /></Field>
           <Field label="Email (optional)"><input type="email" value={form.email} onChange={u('email')} /></Field>
@@ -78,7 +78,7 @@ export default function GetQuote() {
           <p className="form__note">
             Or reach us directly on <a href={getWhatsAppLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </p>
-        </form>
+        </form></div>
       </div></section>
     </main>
   );
