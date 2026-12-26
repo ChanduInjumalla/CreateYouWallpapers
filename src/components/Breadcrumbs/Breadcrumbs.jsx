@@ -26,11 +26,14 @@ export default function Breadcrumbs({ items }) {
           {items.map((item, i) => {
             const link = item.url || item.path;
             return (
-              <li key={i} className="breadcrumbs__item">
+              <li key={i}>
                 {i < items.length - 1 && link ? (
-                  <><Link to={link} className="breadcrumbs__link">{item.label}</Link><span className="breadcrumbs__sep">›</span></>
+                  <><Link to={link}>{item.label}</Link><span className="breadcrumbs__sep" aria-hidden="true">/</span></>
                 ) : (
-                  <span className="breadcrumbs__current" aria-current="page">{item.label}</span>
+                  <>
+                    <span aria-current={i === items.length - 1 ? 'page' : undefined}>{item.label}</span>
+                    {i < items.length - 1 && <span className="breadcrumbs__sep" aria-hidden="true">/</span>}
+                  </>
                 )}
               </li>
             );
